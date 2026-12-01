@@ -1,0 +1,19 @@
+[
+  {"id":"S01","title":"Hugging Face Hub — Offline mode environment variable","url":"https://huggingface.co/docs/huggingface_hub/main/package_reference/environment_variables","kind":"官方文件（main，會變動）","supports":"HF_HUB_OFFLINE 僅阻止 Hub HTTP 呼叫；需要事先快取。"},
+  {"id":"S02","title":"LoRA: Low-Rank Adaptation of Large Language Models","url":"https://arxiv.org/abs/2106.09685","kind":"原始論文，2021","supports":"凍結基礎模型、訓練低秩更新；論文成績不能泛化到所有工作負載。"},
+  {"id":"S03","title":"Hugging Face PEFT — LoRA","url":"https://huggingface.co/docs/peft/main/en/conceptual_guides/lora","kind":"官方文件（main，非穩定版承諾）","supports":"LoRA 適配器與低秩矩陣機制。"},
+  {"id":"S04","title":"QLoRA: Efficient Finetuning of Quantized LLMs","url":"https://arxiv.org/abs/2305.14314","kind":"原始論文，2023","supports":"凍結 4-bit 基礎模型、透過量化權重反傳到 LoRA；不是所有權重都用 4-bit 更新。"},
+  {"id":"S05","title":"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks","url":"https://arxiv.org/abs/2005.11401","kind":"原始論文，2020","supports":"結合參數式模型與外部檢索記憶。"},
+  {"id":"S06","title":"W3C — WebGPU","url":"https://www.w3.org/TR/2026/CRD-webgpu-20261116/","kind":"固定日期規範草案，2026-11-16","supports":"GPU 繪圖與通用計算 API；查閱時為 Candidate Recommendation Draft。"},
+  {"id":"S07","title":"Transformers.js v3.8.1 — Overview","url":"https://huggingface.co/docs/transformers.js/v3.8.1/en/index","kind":"官方版本化文件","supports":"瀏覽器推論、ONNX Runtime、WebGPU 與量化；模型須符合支援格式。"},
+  {"id":"S08","title":"WebLLM — Official documentation","url":"https://webllm.mlc.ai/docs/","kind":"官方文件","supports":"WebGPU 加速的瀏覽器語言模型推論引擎。"},
+  {"id":"S09","title":"W3C — Web Neural Network API","url":"https://www.w3.org/TR/2026/CRD-webnn-20261120/","kind":"固定日期規範草案，2026-11-20","supports":"神經網路推論加速 API；查閱時為 Candidate Recommendation Draft。"},
+  {"id":"S10","title":"ONNX Runtime Web — Setup and supported versions","url":"https://onnxruntime.ai/docs/get-started/with-javascript/web.html","kind":"官方 runtime 相容性文件","supports":"WebGPU、WebNN、WASM 後端與 runtime 支援矩陣；不等於瀏覽器 API 的完整支援清單。"},
+  {"id":"S11","title":"ONNX Runtime — Using WebNN","url":"https://onnxruntime.ai/docs/tutorials/web/ep-webnn.html","kind":"官方實驗性後端文件","supports":"WebNN execution provider、平台條件與使用限制。"},
+  {"id":"S12","title":"Hugging Face — Diffusers","url":"https://huggingface.co/docs/diffusers/index","kind":"官方函式庫文件","supports":"影像、影音、音訊生成 pipeline 與 diffusion 工具。"},
+  {"id":"S13","title":"Hugging Face Diffusers — LoRA training","url":"https://huggingface.co/docs/diffusers/en/training/lora","kind":"官方訓練文件","supports":"生成模型的 LoRA 微調，不限於文字 LLM。"},
+  {"id":"S14","title":"Planning with Diffusion for Flexible Behavior Synthesis","url":"https://arxiv.org/abs/2205.09991","kind":"原始論文，2022","supports":"Diffuser 也可能指 diffusion-based planning 研究，而非 Diffusers 函式庫。"},
+  {"id":"S15","title":"Claude API — Prompt caching","url":"https://platform.claude.com/docs/en/build-with-claude/prompt-caching","kind":"供應商官方 API 文件","supports":"固定前綴、精確匹配、快取成本與命中條件；不代表聊天訂閱額度。"},
+  {"id":"S16","title":"Claude API — Batch processing","url":"https://platform.claude.com/docs/en/build-with-claude/batch-processing","kind":"供應商官方 API 文件","supports":"非同步批次處理；查閱時標示標準 API 價格的 50%，不是聊天訂閱優惠。"},
+  {"id":"S17","title":"Transformers — Installation / Offline mode","url":"https://huggingface.co/docs/transformers/installation","kind":"官方文件（會變動）","supports":"預先下載模型、local_files_only 與本機載入。"}
+]
