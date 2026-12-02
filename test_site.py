@@ -20,13 +20,13 @@ class Document(HTMLParser):
             self.ids.append(attrs['id'])
         if tag == 'a':
             self.links.append(attrs.get('href', ''))
-        if tag == 'link':
+        if tag == 'link' and attrs.get('rel') in ('stylesheet', 'icon'):
             self.assets.append(attrs.get('href', ''))
 
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.page = (ROOT/'index.html').read_text(encoding='utf-8')
+        cls.page = (ROOT/'intro.html').read_text(encoding='utf-8')
         cls.article = (ROOT/'article.md').read_text(encoding='utf-8')
         cls.doc = Document(cls.page)
         cls.sources = json.loads((ROOT/'sources.json').read_text(encoding='utf-8'))
@@ -80,6 +80,85 @@ class SiteTests(unittest.TestCase):
         css=(ROOT/'style.css').read_text(encoding='utf-8')
         for token in ('max-width:760px','prefers-color-scheme:dark','prefers-reduced-motion:reduce','@media print'):
             self.assertIn(token,css)
+
+class PublicationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = {name: (ROOT/name).read_text(encoding='utf-8')
+                     for name in ('index.html', 'deep-research.html', 'intro.html')}
+        cls.documents = {name: Document(text) for name, text in cls.pages.items()}
+
+    def test_homepage_uses_specific_research_title(self):
+        text = self.pages['index.html']
+        for term in ('離線 AI', 'LoRA', 'WebGPU', 'WebNN', 'Diffusers', '額度優化'):
+            self.assertIn(term, text)
+        self.assertNotIn('把模型留在本機', text)
+        self.assertEqual(text, self.pages['deep-research.html'])
+
+    def test_intro_and_deep_navigation(self):
+        for doc in self.documents.values():
+            self.assertIn('./', doc.links)
+            self.assertIn('intro.html', doc.links)
+        self.assertIn('入門速讀', self.pages['intro.html'])
+
+    def test_all_pages_have_valid_unique_anchors(self):
+        for name, doc in self.documents.items():
+            self.assertEqual(len(doc.ids), len(set(doc.ids)), name)
+            for href in doc.links:
+                if href.startswith('#'):
+                    self.assertIn(href[1:], doc.ids, (name, href))
+
+    def test_all_local_files_and_assets_exist(self):
+        from urllib.parse import unquote, urlsplit
+        for name, doc in self.documents.items():
+            for href in doc.links + doc.assets:
+                parsed = urlsplit(href)
+                if not parsed.scheme and not href.startswith('#'):
+                    self.assertTrue((ROOT/unquote(parsed.path or '.')).exists(), (name, href))
+
+    def test_deep_citations_and_sources(self):
+        article = (ROOT/'deep-research.md').read_text(encoding='utf-8')
+        sources = json.loads((ROOT/'deep-sources.json').read_text(encoding='utf-8'))
+        ids = {s['id'] for s in sources}
+        self.assertEqual(len(sources), 25)
+        self.assertEqual(len(ids), 25)
+        self.assertEqual(set(re.findall(r'\[(R\d{2})\]', article)), ids)
+        self.assertTrue(ids.issubset(set(self.documents['index.html'].ids)))
+        self.assertTrue(all(s['status'] == 200 for s in sources))
+
+    def test_no_unpublished_or_private_markers(self):
+        for text in self.pages.values():
+            for marker in ('尚未發布', '沒有更新公開 Pages', '本機獨立交付版本', '/Users/', 'gho_', 'sk-ant-'):
+                self.assertNotIn(marker, text)
+
+    def test_shipped_evidence_and_boundaries(self):
+        import zipfile
+        numeric = json.loads((ROOT/'experiments/numerical-results.json').read_text())
+        gpu = json.loads((ROOT/'experiments/webgpu-results.json').read_text())
+        self.assertTrue(gpu['allCorrect'])
+        self.assertIsNone(gpu['validationError'])
+        self.assertEqual(len(gpu['runs']), 7)
+        self.assertTrue(all(r['mismatches'] == 0 for r in gpu['runs']))
+        self.assertFalse(numeric['cost']['routing']['meets_98_percent_floor'])
+        self.assertEqual(numeric['memory']['kv16384_GiB'], 2)
+        self.assertEqual(numeric['memory']['kv65536_GiB'], 8)
+        with zipfile.ZipFile(ROOT/'research-evidence.zip') as archive:
+            self.assertEqual(len(archive.namelist()), 5)
+            self.assertEqual(json.loads(archive.read('numerical-results-stdlib.json')), numeric)
+            self.assertEqual(json.loads(archive.read('webgpu-results.json')), gpu)
+            self.assertEqual(archive.read('run_experiments_stdlib.py'), (ROOT/'experiments/run_experiments_stdlib.py').read_bytes())
+            self.assertEqual(archive.read('webgpu-smoke.js'), (ROOT/'experiments/webgpu-smoke.js').read_bytes())
+        self.assertIn('不是 LLM 推論', self.pages['index.html'])
+        self.assertIn('沒有 WebNN', self.pages['index.html'])
+
+    def test_no_automatic_scripts_on_any_reading_page(self):
+        for doc in self.documents.values():
+            self.assertNotIn('script', doc.tags)
+            self.assertNotIn('iframe', doc.tags)
+            for asset in doc.assets:
+                # Canonical links are page metadata, not fetched resources.
+                self.assertTrue(asset.startswith(('data:', 'https://bollinmore-hermes.github.io/ai-field-notes/')) or asset == 'style.css')
+
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

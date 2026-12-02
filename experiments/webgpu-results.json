@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-02T00:28:59.584Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "secureContext": true,
+  "webgpu": true,
+  "webnn": false,
+  "kind": "WebGPU vector-add capability/correctness smoke test; NOT model inference or training",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "description": "",
+    "shaderF16": true
+  },
+  "pipelineSetupMs": 67.5,
+  "runs": [
+    {
+      "run": 0,
+      "elements": 65536,
+      "mismatches": 0,
+      "submitToReadbackMs": 3.899999976158142
+    },
+    {
+      "run": 1,
+      "elements": 65536,
+      "mismatches": 0,
+      "submitToReadbackMs": 0.6000000238418579
+    },
+    {
+      "run": 2,
+      "elements": 65536,
+      "mismatches": 0,
+      "submitToReadbackMs": 0.5
+    },
+    {
+      "run": 3,
+      "elements": 65536,
+      "mismatches": 0,
+      "submitToReadbackMs": 0.5
+    },
+    {
+      "run": 4,
+      "elements": 65536,
+      "mismatches": 0,
+      "submitToReadbackMs": 0.5
+    },
+    {
+      "run": 5,
+      "elements": 65536,
+      "mismatches": 0,
+      "submitToReadbackMs": 0.3999999761581421
+    },
+    {
+      "run": 6,
+      "elements": 65536,
+      "mismatches": 0,
+      "submitToReadbackMs": 0.3999999761581421
+    }
+  ],
+  "allCorrect": true,
+  "validationError": null,
+  "limitations": [
+    "No ONNX, neural network, token generation, model weights, or paid API used",
+    "Timings include command submission, GPU compute, copy, map and scheduling; not pure GPU time",
+    "One headless Chromium session, one adapter, seven runs; no throughput ranking or cross-device claim"
+  ]
+}

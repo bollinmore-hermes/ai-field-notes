@@ -1,0 +1,147 @@
+{
+  "python": "3.9.6",
+  "dependencies": "stdlib only",
+  "authoritative_for_report": true,
+  "lora": {
+    "seed": 20261202,
+    "matrix_shape": [
+      8,
+      8
+    ],
+    "target": "diagonal matrix with singular values [4,2,1,0.5,0,0,0,0]",
+    "learning_rate": 0.05,
+    "results": [
+      {
+        "rank": 1,
+        "init": "random_A_zero_B",
+        "steps": 3000,
+        "relative_frobenius_error": 0.4970501217477084,
+        "best_possible_rank_error": 0.4970501217477084,
+        "merged_output_max_absolute_difference": 8.881784197001252e-16
+      },
+      {
+        "rank": 2,
+        "init": "random_A_zero_B",
+        "steps": 3000,
+        "relative_frobenius_error": 0.242535625036333,
+        "best_possible_rank_error": 0.242535625036333,
+        "merged_output_max_absolute_difference": 8.881784197001252e-16
+      },
+      {
+        "rank": 4,
+        "init": "random_A_zero_B",
+        "steps": 3000,
+        "relative_frobenius_error": 3.9548235779957835e-16,
+        "best_possible_rank_error": 0.0,
+        "merged_output_max_absolute_difference": 8.881784197001252e-16
+      },
+      {
+        "rank": 4,
+        "init": "both_zero",
+        "steps": 3000,
+        "relative_frobenius_error": 1.0,
+        "best_possible_rank_error": 0.0,
+        "merged_output_max_absolute_difference": 0.0
+      }
+    ],
+    "limitations": "Exact matrix fitting, not language data; no generalization or full LLM speed/memory claims."
+  },
+  "cost": {
+    "cache": [
+      {
+        "write_factor": 1.25,
+        "read_factor": 0.1,
+        "calls": 1,
+        "total": 1.25,
+        "uncached": 1,
+        "savings_fraction": -0.25
+      },
+      {
+        "write_factor": 1.25,
+        "read_factor": 0.1,
+        "calls": 2,
+        "total": 1.35,
+        "uncached": 2,
+        "savings_fraction": 0.32499999999999996
+      },
+      {
+        "write_factor": 1.25,
+        "read_factor": 0.1,
+        "calls": 3,
+        "total": 1.45,
+        "uncached": 3,
+        "savings_fraction": 0.5166666666666666
+      },
+      {
+        "write_factor": 1.25,
+        "read_factor": 0.1,
+        "calls": 10,
+        "total": 2.15,
+        "uncached": 10,
+        "savings_fraction": 0.785
+      },
+      {
+        "write_factor": 2.0,
+        "read_factor": 0.1,
+        "calls": 1,
+        "total": 2.0,
+        "uncached": 1,
+        "savings_fraction": -1.0
+      },
+      {
+        "write_factor": 2.0,
+        "read_factor": 0.1,
+        "calls": 2,
+        "total": 2.1,
+        "uncached": 2,
+        "savings_fraction": -0.050000000000000044
+      },
+      {
+        "write_factor": 2.0,
+        "read_factor": 0.1,
+        "calls": 3,
+        "total": 2.2,
+        "uncached": 3,
+        "savings_fraction": 0.2666666666666666
+      },
+      {
+        "write_factor": 2.0,
+        "read_factor": 0.1,
+        "calls": 10,
+        "total": 2.9,
+        "uncached": 10,
+        "savings_fraction": 0.71
+      }
+    ],
+    "minimum_steady_state_hit_rate": {
+      "write1_25_read0_1": 0.2173913043478261,
+      "write2_read0_1": 0.5263157894736842
+    },
+    "routing": {
+      "hypothetical": true,
+      "tasks": 1000,
+      "small_cost": 0.1,
+      "large_cost": 1.0,
+      "escalated": 250,
+      "accepted_correct": 720,
+      "escalated_correct": 245,
+      "routed_cost": 350.0,
+      "baseline_cost": 1000.0,
+      "saving_fraction": 0.65,
+      "routed_accuracy": 0.965,
+      "baseline_accuracy": 0.98,
+      "meets_98_percent_floor": false
+    }
+  },
+  "memory": {
+    "full_attention_hypothetical": true,
+    "layers": 32,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "bytes_per_element": 2,
+    "batch": 1,
+    "kv16384_GiB": 2.0,
+    "kv65536_GiB": 8.0,
+    "kv16384_heads32_GiB": 8.0
+  }
+}

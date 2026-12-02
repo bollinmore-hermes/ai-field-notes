@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "title": "LoRA original paper",
+    "url": "https://arxiv.org/abs/2106.09685",
+    "status": 200
+  },
+  {
+    "id": "R02",
+    "title": "QLoRA original paper",
+    "url": "https://arxiv.org/abs/2305.14314",
+    "status": 200
+  },
+  {
+    "id": "R03",
+    "title": "PEFT LoRA implementation guide",
+    "url": "https://huggingface.co/docs/peft/developer_guides/lora",
+    "status": 200
+  },
+  {
+    "id": "R04",
+    "title": "PEFT quantization guide",
+    "url": "https://huggingface.co/docs/peft/developer_guides/quantization",
+    "status": 200
+  },
+  {
+    "id": "R05",
+    "title": "LoRA Learns Less and Forgets Less",
+    "url": "https://arxiv.org/html/2405.09673",
+    "status": 200
+  },
+  {
+    "id": "R06",
+    "title": "LoRA vs Full Fine-tuning: An Illusion of Equivalence",
+    "url": "https://arxiv.org/html/2410.21228v1",
+    "status": 200
+  },
+  {
+    "id": "R07",
+    "title": "ONNX Runtime WebGPU EP",
+    "url": "https://onnxruntime.ai/docs/tutorials/web/ep-webgpu.html",
+    "status": 200
+  },
+  {
+    "id": "R08",
+    "title": "ONNX Runtime WebNN EP",
+    "url": "https://onnxruntime.ai/docs/tutorials/web/ep-webnn.html",
+    "status": 200
+  },
+  {
+    "id": "R09",
+    "title": "ONNX Runtime Web setup support matrix",
+    "url": "https://onnxruntime.ai/docs/get-started/with-javascript/web.html",
+    "status": 200
+  },
+  {
+    "id": "R10",
+    "title": "W3C WebGPU current specification",
+    "url": "https://www.w3.org/TR/webgpu/",
+    "status": 200
+  },
+  {
+    "id": "R11",
+    "title": "W3C WebNN current specification",
+    "url": "https://www.w3.org/TR/webnn/",
+    "status": 200
+  },
+  {
+    "id": "R12",
+    "title": "Transformers.js WebGPU guide",
+    "url": "https://huggingface.co/docs/transformers.js/guides/webgpu",
+    "status": 200
+  },
+  {
+    "id": "R13",
+    "title": "WebLLM advanced usage",
+    "url": "https://webllm.mlc.ai/docs/user/advanced_usage.html",
+    "status": 200
+  },
+  {
+    "id": "R14",
+    "title": "Diffusers pipeline concept",
+    "url": "https://huggingface.co/docs/diffusers/using-diffusers/write_own_pipeline",
+    "status": 200
+  },
+  {
+    "id": "R15",
+    "title": "FlowMatchEulerDiscreteScheduler",
+    "url": "https://huggingface.co/docs/diffusers/api/schedulers/flow_match_euler_discrete",
+    "status": 200
+  },
+  {
+    "id": "R16",
+    "title": "Diffusers LoRA training",
+    "url": "https://huggingface.co/docs/diffusers/training/lora",
+    "status": 200
+  },
+  {
+    "id": "R17",
+    "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "url": "https://arxiv.org/abs/2112.10752",
+    "status": 200
+  },
+  {
+    "id": "R18",
+    "title": "Planning with Diffusion for Flexible Behavior Synthesis",
+    "url": "https://arxiv.org/abs/2205.09991",
+    "status": 200
+  },
+  {
+    "id": "R19",
+    "title": "Claude prompt caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "status": 200
+  },
+  {
+    "id": "R20",
+    "title": "Claude batch processing",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+    "status": 200
+  },
+  {
+    "id": "R21",
+    "title": "Transformers KV cache explanation",
+    "url": "https://huggingface.co/docs/transformers/cache_explanation",
+    "status": 200
+  },
+  {
+    "id": "R22",
+    "title": "TRL supervised fine-tuning trainer",
+    "url": "https://huggingface.co/docs/trl/sft_trainer",
+    "status": 200
+  },
+  {
+    "id": "R23",
+    "title": "Hugging Face offline environment",
+    "url": "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+    "status": 200
+  },
+  {
+    "id": "R24",
+    "title": "vLLM automatic prefix caching",
+    "url": "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/",
+    "status": 200
+  },
+  {
+    "id": "R25",
+    "title": "WebNN device selection simplification proposal",
+    "url": "https://github.com/webmachinelearning/webnn/pull/809",
+    "status": 200
+  }
+]
