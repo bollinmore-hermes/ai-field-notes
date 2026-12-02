@@ -1,0 +1,193 @@
+{
+  "notice": "Synthetic mechanisms / official remote small Lean example only; NOT SaaS integration, Windows or UEFI verification.",
+  "local_probes": {
+    "cms": {
+      "status": "pass",
+      "result": {
+        "kind": "generic_CMS_id_data_only",
+        "tool": "LibreSSL 3.3.6",
+        "embedded_content_hex": "6f776e65642073796e74686574696320636f6e74656e7400ff0a",
+        "content_sha256": "68769275079b02c96561f79b31c763d4b46d4975118d2d79e8659d61cd3f2050",
+        "messageDigest_hex": "68769275079b02c96561f79b31c763d4b46d4975118d2d79e8659d61cd3f2050",
+        "wire_attrs_tag": "a0",
+        "signature_input_tag": "31",
+        "attrs_der_lexicographically_sorted": true,
+        "signature_over_SET_pass": true,
+        "signature_over_context_tag_rejected": true,
+        "cms_noverify_pass": true,
+        "untrusted_self_signed_rejected": true,
+        "content_mutation_rejected": true,
+        "digestAlgorithm_der": "300b0609608648016503040201",
+        "signatureAlgorithm_der": "300d06092a864886f70d0101010500",
+        "limitations": [
+          "not historical PKCS7 SpcIndirectDataContent",
+          "not WinVerifyTrust",
+          "not UEFI",
+          "self-signed certificate, no revocation/timestamp tests"
+        ]
+      }
+    },
+    "pe": {
+      "status": "pass",
+      "result": {
+        "kind": "constructed_contiguous_PE_hash_model",
+        "fixtures": [
+          {
+            "format": "PE32",
+            "offsets": {
+              "optional_header": 152,
+              "checksum": 216,
+              "security_directory": 280,
+              "certificate": 1552
+            },
+            "hash_ranges": [
+              [
+                0,
+                216
+              ],
+              [
+                220,
+                280
+              ],
+              [
+                288,
+                512
+              ],
+              [
+                512,
+                1024
+              ],
+              [
+                1024,
+                1536
+              ],
+              [
+                1536,
+                1552
+              ]
+            ],
+            "image_sha256": "eb832899a068343cebf24b035a4e63cf70659f451d82a63e808b229f0471b7a9",
+            "whole_file_sha256": "a8375f27d13b002ff25ae4c4940e4748e3add1d91c6363d792ab4e6e3f53da44",
+            "cases": {
+              "checksum": {
+                "digest_unchanged": true,
+                "whole_file_changed": true
+              },
+              "certificate_payload": {
+                "digest_unchanged": true,
+                "whole_file_changed": true
+              },
+              "section": {
+                "digest_unchanged": false,
+                "whole_file_changed": true
+              },
+              "overlay": {
+                "digest_unchanged": false,
+                "whole_file_changed": true
+              },
+              "short_certificate_rejected": "WIN_CERTIFICATE bounds",
+              "overlap_rejected": "strict contiguous non-overlap subset only"
+            }
+          },
+          {
+            "format": "PE32+",
+            "offsets": {
+              "optional_header": 152,
+              "checksum": 216,
+              "security_directory": 296,
+              "certificate": 1552
+            },
+            "hash_ranges": [
+              [
+                0,
+                216
+              ],
+              [
+                220,
+                296
+              ],
+              [
+                304,
+                512
+              ],
+              [
+                512,
+                1024
+              ],
+              [
+                1024,
+                1536
+              ],
+              [
+                1536,
+                1552
+              ]
+            ],
+            "image_sha256": "10f8280d29d33c352b991ca427785751209be1c2014dc601f70323548701a576",
+            "whole_file_sha256": "d8f4a6a85def3387d982e6ccddb406cdd74113b7d1a9f23b39993dcdc41f3db8",
+            "cases": {
+              "checksum": {
+                "digest_unchanged": true,
+                "whole_file_changed": true
+              },
+              "certificate_payload": {
+                "digest_unchanged": true,
+                "whole_file_changed": true
+              },
+              "section": {
+                "digest_unchanged": false,
+                "whole_file_changed": true
+              },
+              "overlay": {
+                "digest_unchanged": false,
+                "whole_file_changed": true
+              },
+              "short_certificate_rejected": "WIN_CERTIFICATE bounds",
+              "overlap_rejected": "strict contiguous non-overlap subset only"
+            }
+          }
+        ],
+        "limitations": [
+          "synthetic, not executable or loader-valid assurance",
+          "only contiguous sections and EOF certificate subset",
+          "overlay handling models P02 steps, conflicts with broad P01 prose",
+          "no Windows/UEFI verification"
+        ]
+      }
+    },
+    "billing": {
+      "status": "pass",
+      "result": {
+        "kind": "synthetic_HMAC_SQLite_transaction_and_reconciliation_model",
+        "raw_body_valid": true,
+        "reserialized_body_rejected": true,
+        "stale_timestamp_rejected": true,
+        "after_injected_failure": {
+          "subscription": "none",
+          "inbox": "pending",
+          "effect_rows": 0
+        },
+        "final": {
+          "subscription": "active",
+          "inbox_rows": 2,
+          "effect_rows": 1,
+          "credit_sum": 100
+        },
+        "limitations": [
+          "not Stripe SDK protocol conformance",
+          "not Vercel/Supabase/PostHog integration",
+          "in-memory SQLite, no power loss durability test",
+          "serial simulated canonical state, no concurrent API race test",
+          "no Postgres RLS test"
+        ]
+      }
+    }
+  },
+  "lean_basic": {
+    "project": "mathlib-stable",
+    "ui_version": "v4.36.0 with mathlib, cslib",
+    "diagnostics": "mathlib-stable.lean:1:0\nNo info found.\nAll Messages ( 1  1  2)\nmathlib-stable.lean:3:0\n'add_zero_demo' does not depend on any axioms\nmathlib-stable.lean:5:8\ndeclaration uses `sorry`\nmathlib-stable.lean:7:0\n'unchecked_demo' depends on axioms: [sorryAx]\nmathlib-stable.lean:10:2\nTactic `decide` proved that the proposition\n  1 = 2\nis false\nRestart File",
+    "source_file": "lean-exact-tested.lean"
+  },
+  "native_attempt": "inconclusive; not a measured claim"
+}

@@ -89,14 +89,17 @@ class PublicationTests(unittest.TestCase):
         cls.documents = {name: Document(text) for name, text in cls.pages.items()}
 
     def test_homepage_uses_specific_research_title(self):
-        text = self.pages['index.html']
+        text = self.pages['deep-research.html']
         for term in ('離線 AI', 'LoRA', 'WebGPU', 'WebNN', 'Diffusers', '額度優化'):
             self.assertIn(term, text)
         self.assertNotIn('把模型留在本機', text)
-        self.assertEqual(text, self.pages['deep-research.html'])
+        self.assertIn('issues/2026-12-03/', self.pages['index.html'])
+        for term in ('Lean', 'Vercel', 'Supabase', 'PostHog', 'Stripe', 'Authenticode'):
+            self.assertIn(term, self.pages['index.html'])
 
     def test_intro_and_deep_navigation(self):
-        for doc in self.documents.values():
+        for name in ('deep-research.html', 'intro.html'):
+            doc = self.documents[name]
             self.assertIn('./', doc.links)
             self.assertIn('intro.html', doc.links)
         self.assertIn('入門速讀', self.pages['intro.html'])
@@ -123,7 +126,7 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(len(sources), 25)
         self.assertEqual(len(ids), 25)
         self.assertEqual(set(re.findall(r'\[(R\d{2})\]', article)), ids)
-        self.assertTrue(ids.issubset(set(self.documents['index.html'].ids)))
+        self.assertTrue(ids.issubset(set(self.documents['deep-research.html'].ids)))
         self.assertTrue(all(s['status'] == 200 for s in sources))
 
     def test_no_unpublished_or_private_markers(self):
@@ -148,8 +151,8 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(json.loads(archive.read('webgpu-results.json')), gpu)
             self.assertEqual(archive.read('run_experiments_stdlib.py'), (ROOT/'experiments/run_experiments_stdlib.py').read_bytes())
             self.assertEqual(archive.read('webgpu-smoke.js'), (ROOT/'experiments/webgpu-smoke.js').read_bytes())
-        self.assertIn('不是 LLM 推論', self.pages['index.html'])
-        self.assertIn('沒有 WebNN', self.pages['index.html'])
+        self.assertIn('不是 LLM 推論', self.pages['deep-research.html'])
+        self.assertIn('沒有 WebNN', self.pages['deep-research.html'])
 
     def test_no_automatic_scripts_on_any_reading_page(self):
         for doc in self.documents.values():

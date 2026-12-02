@@ -1,0 +1,242 @@
+[
+  {
+    "id": "L01",
+    "title": "Lean Language Reference",
+    "url": "https://lean-lang.org/doc/reference/latest/",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "90486d3f96bb61d48aea511461261ed01246f00d6bb55d16511748870c0b8c81"
+  },
+  {
+    "id": "L02",
+    "title": "Lean: Validating a Lean Proof",
+    "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "9390d06604490a35608f5610beaf09389a9d5fa0b181c1df1f9046f1c6ef5364"
+  },
+  {
+    "id": "L03",
+    "title": "Lean: Axioms",
+    "url": "https://lean-lang.org/doc/reference/latest/Axioms",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "81ba4d911b37ffc70323809553b4bc65e3ddde5790940fe821a52fa3cfcc9f65"
+  },
+  {
+    "id": "L04",
+    "title": "Theorem Proving in Lean 4",
+    "url": "https://lean-lang.org/theorem_proving_in_lean4/",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "9dad990d8c2ee65a74ebc88215cb0ccc66a3087339bf62174953f7c26ee8ab65"
+  },
+  {
+    "id": "L05",
+    "title": "Mathematics in Lean",
+    "url": "https://leanprover-community.github.io/mathematics_in_lean/",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "840057d3eb47faad2bd53ac872a52eb8f17b47e6ba68a2a9af0a19ab0bc4dee7"
+  },
+  {
+    "id": "L06",
+    "title": "mathlib4 official getting started",
+    "url": "https://leanprover-community.github.io/get_started.html",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "3f454c673641ad365747e470b6fde0348eedbbc07d847de27bb15784ee4a7278"
+  },
+  {
+    "id": "S01",
+    "title": "Vercel Functions limitations",
+    "url": "https://vercel.com/docs/functions/limitations",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "d83db74f7ccc5deb3ddae781188eac973ba157bef555e1fd18e0e44220bfc278"
+  },
+  {
+    "id": "S02",
+    "title": "Vercel Environment Variables",
+    "url": "https://vercel.com/docs/environment-variables",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "b1270dda70f17a5724774a59ba86ce603e6d0a1b410a9726ec198074b9cdc2b1"
+  },
+  {
+    "id": "S03",
+    "title": "Supabase Row Level Security",
+    "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "84b257d5f562685b2744b113edff228f9d68c97fc70db375729a47e628c0bce9"
+  },
+  {
+    "id": "S04",
+    "title": "Supabase Next.js server-side auth",
+    "url": "https://supabase.com/docs/guides/auth/server-side/creating-a-client?queryGroups=framework&framework=nextjs",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "9cb1e634b92d80793e4c773566acf3e5100639b772ab8290b8f2e500525ab07a"
+  },
+  {
+    "id": "S05",
+    "title": "Stripe webhooks",
+    "url": "https://docs.stripe.com/webhooks",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "97936a666bb73dfdcea9409ef14608490d0a2ac2313624bd3fa57635e7f6f4ef"
+  },
+  {
+    "id": "S06",
+    "title": "Stripe webhook signature verification",
+    "url": "https://docs.stripe.com/events/manage-webhook-endpoints",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "ca8939165052750591d44aafcac72ca72246b9fa0b47489fa1784cd787051c70"
+  },
+  {
+    "id": "S07",
+    "title": "Stripe subscription webhooks",
+    "url": "https://docs.stripe.com/billing/subscriptions/webhooks",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "37f45be7bfd95eb99f8ccb855dc4cebe28a4e20200a7fd35e6229565174c974a"
+  },
+  {
+    "id": "S08",
+    "title": "Stripe API idempotent requests",
+    "url": "https://docs.stripe.com/api/idempotent_requests",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "9e3f12eed1bd41872a87a6dc66767fa3845222335fb59cc04750702c1437f7b4"
+  },
+  {
+    "id": "S09",
+    "title": "PostHog Next.js integration",
+    "url": "https://posthog.com/docs/libraries/next-js",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "ddfb823f75398f0ecf400ee6e0877cfd73e7b3d0087a2ffadf308acc8aad82fd"
+  },
+  {
+    "id": "S10",
+    "title": "PostHog privacy controls",
+    "url": "https://posthog.com/docs/privacy/data-collection",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "0fc6466568cb66e10d787e049939c00d59a8225b02b2cbd7130857dbde37a7d3"
+  },
+  {
+    "id": "S11",
+    "title": "Supabase API keys",
+    "url": "https://supabase.com/docs/guides/getting-started/api-keys",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "223f267a3cf2ce66634146053307d406feb05254aab901e9d6dbcfb4f51e933d"
+  },
+  {
+    "id": "S12",
+    "title": "Vercel function regions",
+    "url": "https://vercel.com/docs/functions/configuring-functions/region",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "1ac1cd0fa3908b249f0bf597e423cb9db102d1efacfc7027ed1b0beead05784a"
+  },
+  {
+    "id": "P01",
+    "title": "Microsoft PE format",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "739fa9677011990d19a114948df0b870d055f60a2844db8d8d6edbe064b1eecf"
+  },
+  {
+    "id": "P02",
+    "title": "Microsoft Authenticode PE signature format specification",
+    "url": "https://download.microsoft.com/download/9/c/5/9c5b2167-8017-4bae-9fde-d599bac8184a/Authenticode_PE.docx",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "8f918de101954972b684cf83d552489b22b6ffaef81d5141e4320cebcb86fd85"
+  },
+  {
+    "id": "P03",
+    "title": "Microsoft Understanding PE signatures",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/secbp/understanding-pe-signatures",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "71fb5f785a090feb686191110893b3cbe0a602241086ecf14e6065dc56bfafca"
+  },
+  {
+    "id": "P04",
+    "title": "RFC 5652: Cryptographic Message Syntax",
+    "url": "https://www.rfc-editor.org/rfc/rfc5652.html",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "5dd6fda7d30ebd7c5116e0fdcc6505bf77471ca7c39b210cdea722f050333840"
+  },
+  {
+    "id": "P05",
+    "title": "RFC 5280: Certificate and CRL profile",
+    "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "0172571582e70ad81dde1335773491fdc5be21f8c8d8a6b42f4d7aab7b323eca"
+  },
+  {
+    "id": "P07",
+    "title": "RFC 8017: PKCS #1",
+    "url": "https://www.rfc-editor.org/rfc/rfc8017.html",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "a955f138d1a61f6ad97bbc8cd425edfeba4dc1d6c46feb0c72d805e6ceaea08c"
+  },
+  {
+    "id": "P08",
+    "title": "OpenSSL CMS command documentation",
+    "url": "https://docs.openssl.org/3.0/man1/openssl-cms/",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "9d943c233e2b4369d1517deca843d6096bf455c5dc09d0a3fda54ecc35dad66e"
+  },
+  {
+    "id": "L07",
+    "title": "Lean package management",
+    "url": "https://lean-lang.org/doc/reference/4.36.0/Build-Tools-and-Distribution/",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "6d0470d526c7bb8f4f0632990613dca9cbece35f02f70ce733544ffd2e1b3e37"
+  },
+  {
+    "id": "P09",
+    "title": "RFC 2315 PKCS7",
+    "url": "https://www.rfc-editor.org/rfc/rfc2315.txt",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "154610a11c76a8b499d8453c0190d4ff8ee354dd6a203f40d8252840747cb4e0"
+  },
+  {
+    "id": "P10",
+    "title": "osslsigncode pe.c implementation",
+    "url": "https://raw.githubusercontent.com/mtrojnar/osslsigncode/master/pe.c",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "1ee1c27a11bc2f5b9acaad94855664b0520089c7e2daff43fe0c7e9784afc2ee"
+  },
+  {
+    "id": "L08",
+    "title": "Elan toolchain management (4.36.0)",
+    "url": "https://lean-lang.org/doc/reference/4.36.0/Build-Tools-and-Distribution/Managing-Toolchains-with-Elan/",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "d62ef2bd857969222aa973a1134335a81a2f9ec4d67e7960722e15c99ef7eb63"
+  },
+  {
+    "id": "L09",
+    "title": "Lake (4.36.0)",
+    "url": "https://lean-lang.org/doc/reference/4.36.0/Build-Tools-and-Distribution/Lake/",
+    "kind": "官方文件／規範／專案原始碼",
+    "retrieved_on": "2026-12-02 / 2026-12-03 (UTC+8)",
+    "sha256": "09cfafd65696758ec27cce4428f5b8d62ca3e46c9322ebe8d8fd055e6ad24a03"
+  }
+]

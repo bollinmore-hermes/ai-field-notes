@@ -21,7 +21,7 @@ def inline(text, source_ids):
             if sid not in source_ids:
                 raise ValueError('Unknown source: ' + sid)
             return f'<a class="cite" href="#{sid}" aria-label="來源 {sid}">[{sid}]</a>'
-        result.append(re.sub(r'\[([SR]\d{2})\]', cite, part))
+        result.append(re.sub(r'\[([LSRP]\d{2})\]', cite, part))
     return ''.join(result)
 
 
@@ -110,8 +110,8 @@ def build_page(deep):
               '</ul></section>') if deep else ''
     label = '深度研究' if deep else '入門速讀'
     read_date = '2026 年 12 月 2 日上午' if deep else '2026 年 12 月 1 日夜間'
-    canonical = BASE_URL if deep else BASE_URL + 'intro.html'
-    intro_notice = '' if deep else '<blockquote><p>這是保留的入門概覽，不是完整研究。<a href="./">前往深度研究：比較、文獻分歧與實際驗證 →</a></p></blockquote>'
+    canonical = BASE_URL + ('deep-research.html' if deep else 'intro.html')
+    intro_notice = '' if deep else '<blockquote><p>這是保留的入門概覽，不是完整研究。<a href="deep-research.html">前往深度研究：比較、文獻分歧與實際驗證 →</a></p></blockquote>'
     page = f'''<!doctype html>
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -130,14 +130,17 @@ def build_page(deep):
 <section class="sources" id="sources"><h2>一手來源與查核依據</h2><p>{len(sources)} 項原始論文、官方文件及規範／設計紀錄。查閱於 {read_date}（UTC+8）；動態文件可能變更。</p><ol>{references}</ol></section>{extras}</article></div></main>
 <footer><span>AI FIELD NOTES · {label} · 2026.12.02</span><div><a href="./">深度研究</a><a href="intro.html">入門速讀</a><a href="{source_name}">來源清單</a><a href="https://github.com/bollinmore-hermes/ai-field-notes" rel="noreferrer">GitHub</a></div><p>閱讀頁面無 JavaScript、外部字型、分析追蹤或推論請求；實驗程式僅以附件提供，不會自動執行。託管由 GitHub Pages 提供。</p></footer></body></html>
 '''
-    names = ('index.html', 'deep-research.html') if deep else ('intro.html',)
+    page = page.replace('href="./">深度研究', 'href="deep-research.html">深度研究')
+    page = page.replace('aria-label="閱讀版本">', 'aria-label="閱讀版本"><a href="./">最新早報／歷期入口</a>')
+    names = ('deep-research.html',) if deep else ('intro.html',)
     for name in names:
         (ROOT / name).write_text(page, encoding='utf-8')
     return {'outputs': names, 'sections': len(toc), 'sources': len(sources)}
 
 
 def build():
-    print(json.dumps([build_page(True), build_page(False)], ensure_ascii=False))
+    from build_issue import build_latest
+    print(json.dumps([build_page(True), build_page(False), build_latest()], ensure_ascii=False))
 
 
 if __name__ == '__main__':
