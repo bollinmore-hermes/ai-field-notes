@@ -1,0 +1,19 @@
+/* Beginner-reading overrides; historical technical pages keep style.css. */
+.reader-beginner .hero,.reader-home .hero{padding-top:40px;padding-bottom:22px}
+.reader-beginner h1,.reader-home h1{font-size:clamp(32px,4.2vw,50px);line-height:1.45;letter-spacing:-.02em}
+.reader-beginner .dek,.reader-home .dek{font-size:17px;max-width:760px}
+.reader-beginner .layout{grid-template-columns:190px minmax(0,1fr);gap:30px;padding-top:15px}
+.reader-beginner article{line-height:2}
+.reader-beginner article h2{font-size:25px;line-height:1.65;margin-top:42px}
+.reader-beginner article h3{font-size:19px;margin-top:28px}
+.reading-note{font-size:13px;color:var(--muted);padding:13px 16px;background:var(--soft);border-left:3px solid var(--gold);max-width:760px}
+.optional-reading{margin:25px 0;border:1px solid var(--line);padding:14px 18px;border-radius:5px;font-size:14px;background:var(--bg);scroll-margin-top:25px}
+.optional-reading summary{cursor:pointer;font-weight:650;line-height:1.8}
+.optional-reading[open] summary{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.optional-reading h3{font-size:16px!important}.optional-reading li{margin:7px 0}.optional-reading p{font-size:13px}
+.optional-reading:target{outline:2px solid var(--gold);outline-offset:4px}
+.edition-note{font-size:12px;color:var(--muted);padding-top:16px;border-top:1px solid var(--line)}
+.reader-home article{margin:15px 50px 50px;max-width:950px}
+@media(max-width:1000px){.reader-beginner .layout{grid-template-columns:160px minmax(0,1fr);gap:22px}}
+@media(max-width:760px){.reader-beginner .hero,.reader-home .hero{padding-top:28px}.reader-beginner h1,.reader-home h1{font-size:30px}.reader-beginner .dek,.reader-home .dek{font-size:16px}.reader-beginner .layout{display:block}.reader-beginner article h2{font-size:22px}.reader-beginner article h3{font-size:18px}.reader-beginner .page-links,.reader-home .page-links{gap:7px}.reader-beginner .page-links a,.reader-home .page-links a{font-size:12px;padding:7px 10px}.optional-reading{padding:12px}.reader-home article{margin:8px 14px 30px}}
+@media print{.reader-beginner .layout{display:block}.reader-beginner article{font-size:11pt}.reader-beginner h1,.reader-home h1{font-size:26pt}.reader-home article{margin:0}.page-links,.reading-note{display:none}.optional-reading{break-inside:avoid}}

@@ -1,45 +1,51 @@
-# AI Field Notes｜AI 技術觀察室
+# AI Field Notes｜技術早報
 
-## 離線 AI 與瀏覽器推論深度研究
+## 最新一期：2026-12-03 新手早報
 
-**LoRA、WebGPU、WebNN、Diffusers 與額度優化：機制、取捨、實驗及採用判準。**
+**Lean、網站四工具與檔案數位簽章。**
 
-- 深度研究首頁：https://bollinmore-hermes.github.io/ai-field-notes/
-- 深度專文固定入口：https://bollinmore-hermes.github.io/ai-field-notes/deep-research.html
-- 保留的入門速讀：https://bollinmore-hermes.github.io/ai-field-notes/intro.html
+從「AI 的證明可信嗎」「付費網站需要哪些工具」「數位簽章在保護什麼」開始，先講用途與情境，再介紹必要名詞。讀者不需要先懂證明助理、雲端架構或密碼學。
 
-研究日期：2026-12-02；入門版另保留其原始查閱日期。來源、文獻分歧、情境試算、實際小型驗證與未完成項目皆分開標示。
+- 歷期入口：https://bollinmore-hermes.github.io/ai-field-notes/
+- 新手早報：https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-03/
+- 進階研究（選讀）：https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-03/technical.html
 
-## 檔案
+### 閱讀分層
 
-- `deep-research.md`、`deep-sources.json`：深度研究原文與 25 個一手來源。
-- `article.md`、`sources.json`：入門速讀原文與 17 個一手來源。
-- `build.py`：共用、無外部依賴的靜態產生器。
-- `index.html`、`deep-research.html`：深度研究頁面，首頁與固定入口。
-- `intro.html`：保留的入門速讀。
-- `style.css`：手機／桌面、深淺色與列印排版。
-- `experiments/`：純 Python 矩陣／成本試算與 WebGPU 計算驗證的程式、實際輸出。
-- `research-evidence.zip`：原研究驗證證據包，不含來源全文快取。
-- `test_site.py`：頁面、引用、路徑、附件與研究邊界檢查。
+- `issues/2026-12-03/beginner.md`：白話正文，無程式碼與技術表格。
+- `issues/2026-12-03/reading-sources.json`：白話主題與官方來源的對照；網頁預設收起，按需展開。
+- `issues/2026-12-03/report.md`：原技術研究完整保留，未因簡化閱讀而刪除證據或限制。
+- `technical.html`：進階研究的閱讀入口，保留引用、程式、實驗與未完成項目。
+- `sources.json`、`results.json` 與自有實驗程式：原始研究附件不變。
+
+本次白話改寫沒有新增平台測試或宣告原先缺口已解決；任務狀態也不因改寫而變更。
+
+## 2026-12-02 歷期保留
+
+- 深度研究：https://bollinmore-hermes.github.io/ai-field-notes/deep-research.html
+- 入門速讀：https://bollinmore-hermes.github.io/ai-field-notes/intro.html
+
+內容為離線 AI、LoRA、WebGPU、WebNN、Diffusers 與額度優化，保留其原始來源、研究日期與實驗範圍。
 
 ## 重建與檢查
 
-需要 Python 3；不需要安裝套件、不呼叫 API、不下載模型，也不重跑模型實驗。
+需要 Python 3 標準函式庫；不需安裝套件，不呼叫付費 API，也不重跑研究實驗。
 
 ```sh
 python3 build.py
-python3 test_site.py
+python3 -m unittest test_site test_issue -v
 ```
 
-數值實驗可在新的獨立資料夾執行 `experiments/run_experiments_stdlib.py` 的副本。腳本拒絕覆寫已有結果，保留原研究紀錄；其輸出檔名為 `numerical-results-stdlib.json`，網站副本另存為 `experiments/numerical-results.json`。
+- `build.py`：共用文字渲染與歷期文章產生器。
+- `build_issue.py`：本期新手版、進階版與入口產生器。
+- `style.css`：歷期共用版面。
+- `reader.css`：只套用新手頁與入口的閱讀樣式。
+- 測試分別檢查白話正文的結構、原研究保留、引用、附件、路徑、安全與重建一致性；不能以測試通過取代讀者是否理解的判斷。
 
-WebGPU 腳本需於支援 API 的 HTTPS／安全來源瀏覽器環境執行，只做向量加法。此網站不載入或執行該腳本，僅提供下載與原始輸出，不能把閱讀網站的成功當成模型或 WebNN 支援證明。
+Pages 從 `main` 根目錄發布；`.nojekyll` 停用 Jekyll。
 
-Pages：從 `main` 根目錄發布；`.nojekyll` 停用 Jekyll。
+## 證據與隱私邊界
 
-## 證據邊界與隱私
+閱讀頁無 JavaScript、外部字型、分析追蹤或推論請求。程式附件只供下載，不會自動執行；GitHub Pages 託管仍可接收一般網站請求。
 
-- 有矩陣與 WebGPU 計算小型驗證，但沒有完整 LLM 微調、ONNX／WebLLM 模型推論、WebNN／NPU benchmark 或實體手機測試。
-- 費用與分流品質案例是明確標示的情境，不是現行模型報價或準確率實測。
-- 閱讀頁面無 JavaScript、分析追蹤、外部字型或推論請求；GitHub Pages 託管仍可接收一般網站請求資訊。
-- 來源快取、備份、工作用驗證紀錄與憑證不發布；原始來源權利歸各權利人所有。
+小型 Lean 診斷、合成付款通知／資料庫測試及 CMS／PE 檢查，不等於四服務真整合、WinVerifyTrust 或 UEFI 平台驗證。私有研究委託、任務識別碼、來源全文快取、驗收紀錄及測試私鑰不發布。

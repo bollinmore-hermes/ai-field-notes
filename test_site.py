@@ -160,7 +160,7 @@ class PublicationTests(unittest.TestCase):
             self.assertNotIn('iframe', doc.tags)
             for asset in doc.assets:
                 # Canonical links are page metadata, not fetched resources.
-                self.assertTrue(asset.startswith(('data:', 'https://bollinmore-hermes.github.io/ai-field-notes/')) or asset == 'style.css')
+                self.assertTrue(asset.startswith(('data:', 'https://bollinmore-hermes.github.io/ai-field-notes/')) or asset in ('style.css', 'reader.css'))
 
 
 if __name__=='__main__':
