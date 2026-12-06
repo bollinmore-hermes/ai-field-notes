@@ -1,6 +1,16 @@
 # AI Field Notes｜技術早報
 
-## 最新一期：2026-12-03 新手早報
+## 最新一期：2026-12-07 新手早報
+
+**System One／Jev、X25519MLKEM768、PostHog、Mac MLX／LoRA 與 PE／Authenticode。**
+
+- 新手正文：https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-07/
+- 進階證據：https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-07/technical.html
+- 25 項引用（24 項一手來源及一份教學稽核對象）；18 項小型探針，另有一次真實混合式 TLS 握手。
+- 沒有宣稱 Jev 準確率評測、真正 MLX 微調、PostHog 部署或 Windows／UEFI 驗收；前一期缺口仍明確保留。
+- `issues/2026-12-07/` 包含新手／進階 Markdown、引用清單、實測 JSON、自有探針與重現條件；不包含私人任務、額度紀錄或第三方原文快取。
+
+## 2026-12-03 歷期：新手早報
 
 **Lean、網站四工具與檔案數位簽章。**
 
@@ -33,11 +43,12 @@
 
 ```sh
 python3 build.py
-python3 -m unittest test_site test_issue -v
+python3 -m unittest test_site test_issue test_current -v
 ```
 
 - `build.py`：共用文字渲染與歷期文章產生器。
-- `build_issue.py`：本期新手版、進階版與入口產生器。
+- `build_issue.py`：保留 12/3 新手版與進階研究。
+- `build_current.py`／`latest-issue.json`：目前期刊與首頁產生器；完整重建不會把首頁退回歷期。
 - `style.css`：歷期共用版面。
 - `reader.css`：只套用新手頁與入口的閱讀樣式。
 - 測試分別檢查白話正文的結構、原研究保留、引用、附件、路徑、安全與重建一致性；不能以測試通過取代讀者是否理解的判斷。

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "R01",
+    "title": "TypeSafe：System One",
+    "url": "https://docs.typesafe.ai/concepts/system-one.md",
+    "kind": "一手來源",
+    "supports": "產品定位、型別化判斷與限制",
+    "fetched_at": "2026-12-06T23:29:20.800521+08:00",
+    "sha256": "cae38c81a084ac697c07e07f420585de312b3c8b6408cdcac9648ffa56f50681"
+  },
+  {
+    "id": "R02",
+    "title": "TypeSafe：Confidence",
+    "url": "https://docs.typesafe.ai/concepts/confidence.md",
+    "kind": "一手來源",
+    "supports": "Choice 信心公式與機率的區別",
+    "fetched_at": "2026-12-06T23:29:20.801344+08:00",
+    "sha256": "ec579d5a7d573be9c292155204388f3ac3553d80f8dccd0b8a0ab5aef58a9065"
+  },
+  {
+    "id": "R03",
+    "title": "TypeSafe：Models",
+    "url": "https://docs.typesafe.ai/models.md",
+    "kind": "一手來源",
+    "supports": "版本化 ID、移動別名與當次文件狀態",
+    "fetched_at": "2026-12-06T23:33:07.884531+08:00",
+    "sha256": "fc7d72bc5dd2572db3d3eef7e3684f03ccae210c935def80df909f5de10a07bd"
+  },
+  {
+    "id": "R04",
+    "title": "TypeSafe：Model jaggedness（來源路徑為 1.13）",
+    "url": "https://docs.typesafe.ai/model-jaggedness/jev-1.13.md",
+    "kind": "一手來源",
+    "supports": "已列出的模型弱點；非本輪新版實測",
+    "fetched_at": "2026-12-06T23:39:32.847639+08:00",
+    "sha256": "346df70d89d593fa0a0bb65c35410d70cc8f163059e9f127267209fd95ad39ed"
+  },
+  {
+    "id": "R05",
+    "title": "Evaluating and Benchmarking the System One Model Jev",
+    "url": "https://arxiv.org/html/2609.37647",
+    "kind": "一手來源",
+    "supports": "預印本的研究範圍與版本；本輪未複現",
+    "fetched_at": "2026-12-06T23:39:32.366323+08:00",
+    "sha256": "ee2bfed726f3575129d298eeb89efff194dbbc4c432a1edcc8cd9e73c7282e90"
+  },
+  {
+    "id": "R06",
+    "title": "RFC 10024：TLS 1.3 混合金鑰協商",
+    "url": "https://www.rfc-editor.org/rfc/rfc10024.txt",
+    "kind": "一手來源",
+    "supports": "標準狀態、群組及位元組排列",
+    "fetched_at": "2026-12-06T23:29:21.193331+08:00",
+    "sha256": "5efcfacef53549ec4ff57450dfec28085b34cf3f34d829c541c0ddbe19230dfe"
+  },
+  {
+    "id": "R07",
+    "title": "RFC 9954：TLS 混合金鑰交換框架",
+    "url": "https://www.rfc-editor.org/rfc/rfc9954.txt",
+    "kind": "一手來源",
+    "supports": "混合設計與適用界線",
+    "fetched_at": "2026-12-06T23:29:21.211925+08:00",
+    "sha256": "db5b9f76fa7182dd02e05e1e0640f095cb51ccc8dd035fca38d66f9189d55ad0"
+  },
+  {
+    "id": "R08",
+    "title": "RFC 9846：TLS 1.3",
+    "url": "https://www.rfc-editor.org/rfc/rfc9846.txt",
+    "kind": "一手來源",
+    "supports": "TLS 協定與認證／協商的不同責任",
+    "fetched_at": "2026-12-06T23:33:07.884950+08:00",
+    "sha256": "b1bee06a814f92ca4677c85b97519be53869b2bf8edc79ade955fb51c0402b17"
+  },
+  {
+    "id": "R09",
+    "title": "OpenSSL 官方 s_client 文件",
+    "url": "https://docs.openssl.org/3.5/man1/openssl-s_client/",
+    "kind": "一手來源",
+    "supports": "群組、協定與驗證參數",
+    "fetched_at": "2026-12-06T23:33:07.885094+08:00",
+    "sha256": "f2b9a98c12ef996e1ed41ac768578124e19b3b45abce629798c081f29d97d4c9"
+  },
+  {
+    "id": "R10",
+    "title": "PostHog 官方文件原始碼：Identifying users",
+    "url": "https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/product-analytics/identify.mdx",
+    "kind": "一手來源",
+    "supports": "匿名到已識別使用者的連結",
+    "fetched_at": "2026-12-06T23:37:34.017351+08:00",
+    "sha256": "8dfaaae4f58ca66683466b1fc37a19e869072fd0034d25ab2b89df10862bd0ce"
+  },
+  {
+    "id": "R11",
+    "title": "PostHog 官方文件原始碼：Data collection",
+    "url": "https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/privacy/data-collection.mdx",
+    "kind": "一手來源",
+    "supports": "退出捕捉的範圍、旗標與排隊事件",
+    "fetched_at": "2026-12-06T23:37:34.017466+08:00",
+    "sha256": "0e8921b8d39ca93a536e5373cfc2458d7a68735478f6f1e6f7e25584819e08f7"
+  },
+  {
+    "id": "R12",
+    "title": "PostHog 官方片段：Reset on logout",
+    "url": "https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/_snippets/identify-reset.mdx",
+    "kind": "一手來源",
+    "supports": "reset 與 reset(true) 的差別",
+    "fetched_at": "2026-12-06T23:39:32.365919+08:00",
+    "sha256": "b0bf12f61b00dce0aacd97f2b3a0f11dd71a772a08c5260451f87e5e7f9fd93a"
+  },
+  {
+    "id": "R13",
+    "title": "PostHog 官方片段：Unique IDs",
+    "url": "https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/_snippets/identify-use-unique-ids.mdx",
+    "kind": "一手來源",
+    "supports": "身份碰撞與資料合併問題",
+    "fetched_at": "2026-12-06T23:39:32.366059+08:00",
+    "sha256": "f6db0fc3ae724892c69da670384e5ed899faca8d580d09d9d715453584758d65"
+  },
+  {
+    "id": "R14",
+    "title": "PostHog 官方文件原始碼：JavaScript SDK security",
+    "url": "https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/libraries/js/security.mdx",
+    "kind": "一手來源",
+    "supports": "版本、SRI、CSP 與動態載入邊界",
+    "fetched_at": "2026-12-06T23:39:32.366192+08:00",
+    "sha256": "11f84e96ce418485c46e117a74c7356d4066f6a736642c0d3fe97e79236fc1a7"
+  },
+  {
+    "id": "R15",
+    "title": "Apple MLX-LM：LORA.md（固定 commit）",
+    "url": "https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/LORA.md",
+    "kind": "一手來源",
+    "supports": "官方微調文件與記憶體調整方向",
+    "fetched_at": "2026-12-06T23:33:08.525386+08:00",
+    "sha256": "305fec69ccbde4c5b8f2c752ab889258bfa7192f2ec7e2b767ad641c57021852"
+  },
+  {
+    "id": "R16",
+    "title": "Apple MLX-LM：tuner/utils.py（固定 commit）",
+    "url": "https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/tuner/utils.py",
+    "kind": "一手來源",
+    "supports": "實際傳遞的 LoRA 設定欄位",
+    "fetched_at": "2026-12-06T23:33:08.243754+08:00",
+    "sha256": "e1260940a0e974ed573ae59f348254b46628be8633347e10818f28b76d7809da"
+  },
+  {
+    "id": "R17",
+    "title": "Apple MLX-LM：tuner/lora.py（固定 commit）",
+    "url": "https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/tuner/lora.py",
+    "kind": "一手來源",
+    "supports": "前向更新中 scale 的作用",
+    "fetched_at": "2026-12-06T23:33:08.323799+08:00",
+    "sha256": "b9bfcad99c2934cad484f73a21ec9b912756751531efd7aa4c0fa3fd4357f407"
+  },
+  {
+    "id": "R18",
+    "title": "Apple MLX-LM：lora.py（固定 commit）",
+    "url": "https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/lora.py",
+    "kind": "一手來源",
+    "supports": "CLI 預設值與訓練設定",
+    "fetched_at": "2026-12-06T23:33:08.349728+08:00",
+    "sha256": "341dce80747705c9363728823d3f117e96f821fc3b35d35db2f47b3151d3adc5"
+  },
+  {
+    "id": "R19",
+    "title": "Apple MLX-LM：官方 lora_config.yaml（固定 commit）",
+    "url": "https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/examples/lora_config.yaml",
+    "kind": "一手來源",
+    "supports": "設定範例與欄位",
+    "fetched_at": "2026-12-06T23:34:39.850492+08:00",
+    "sha256": "e26f8de4e0df389cdc38daae64262b159c606d7ee7db04ceac2adebb1ad4a76e"
+  },
+  {
+    "id": "R20",
+    "title": "公開 Mac MLX／LoRA 教學（稽核對象，非一手技術依據）",
+    "url": "https://www.aiposthub.com/apple-mlx-lm-lora-local-fine-tuning-mac-guide-20261126/",
+    "kind": "教學稽核對象（二手來源）",
+    "supports": "比對文章的 YAML 與說明",
+    "fetched_at": "2026-12-06T23:33:09.010250+08:00",
+    "sha256": "46aabfa3add6f72d8f6c3b994e22f7117c8cb18e9d0aaed6c91e039682b54891"
+  },
+  {
+    "id": "R21",
+    "title": "RFC 5652：Cryptographic Message Syntax",
+    "url": "https://www.rfc-editor.org/rfc/rfc5652.txt",
+    "kind": "一手來源",
+    "supports": "SignedData、signedAttrs 與 DER 規則",
+    "fetched_at": "2026-12-06T23:29:21.959535+08:00",
+    "sha256": "dbd209ae7844031f51722c4d9e2d1fa3fff3081319851d581f914f5f0147f918"
+  },
+  {
+    "id": "R22",
+    "title": "RFC 8933：CMS Algorithm Identifier Protection 更新",
+    "url": "https://www.rfc-editor.org/rfc/rfc8933.txt",
+    "kind": "一手來源",
+    "supports": "相同 hash 演算法要求、屬性建議與時間戳例外",
+    "fetched_at": "2026-12-06T23:34:39.850276+08:00",
+    "sha256": "a237cf9e82e013506fd1cd7b8938374acd106376eda9e174ca26691da44fb68e"
+  },
+  {
+    "id": "R23",
+    "title": "RFC 6211：CMS Algorithm Identifier Protection",
+    "url": "https://www.rfc-editor.org/rfc/rfc6211.txt",
+    "kind": "一手來源",
+    "supports": "CMSAlgorithmProtection 定義",
+    "fetched_at": "2026-12-06T23:34:39.850385+08:00",
+    "sha256": "d2c431d3529ce01a8bdea3706e88e39c130896dd8d845cfba3a06664c10e6afe"
+  },
+  {
+    "id": "R24",
+    "title": "Microsoft：WinVerifyTrust",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/api/wintrust/nf-wintrust-winverifytrust",
+    "kind": "一手來源",
+    "supports": "平台驗證介面及其界線",
+    "fetched_at": "2026-12-06T23:33:08.796497+08:00",
+    "sha256": "3ac28a2de9e49b4c0b61f4290b14b380cccf83f8c598940cfc4b2cf3e8b1135a"
+  },
+  {
+    "id": "R25",
+    "title": "Microsoft：PE Format",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format",
+    "kind": "一手來源",
+    "supports": "PE 格式與 image hashing 參考，特殊布局仍有缺口",
+    "fetched_at": "2026-12-06T23:33:08.810981+08:00",
+    "sha256": "b54ead4f6e5237055ccdfbf18732f54c496f26f8d13074286fc75f1d567080db"
+  }
+]

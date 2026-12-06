@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><link rel="canonical" href="https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-07/technical.html"><title>進階研究：System One、X25519MLKEM768、PostHog、MLX 與 CMS | AI Field Notes</title><style>
+:root{color-scheme:light dark;--bg:#fafaf7;--fg:#202824;--muted:#58645d;--line:#d5dfd8;--accent:#155b45}
+@media(prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e8eee9;--muted:#b5c2b8;--line:#3b4b40;--accent:#8edbb7}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.85 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}main{max-width:820px;margin:auto;padding:24px 20px 56px}h1{font-size:1.65rem;line-height:1.45;margin:12px 0 20px}h2{font-size:1.35rem;line-height:1.5;margin-top:2.3em;scroll-margin-top:16px}h3{font-size:1.1rem;margin-top:1.8em}p{margin:1em 0}a{color:var(--accent);text-underline-offset:3px}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}small,.status,.meta{color:var(--muted);font-size:.85rem}.status{border-left:3px solid var(--accent);padding-left:12px;margin:0 0 12px}blockquote{border-left:2px solid var(--line);margin:1em 0;padding-left:14px;color:var(--muted);font-size:.9rem}li{margin:.6em 0}details{margin:24px 0;border:1px solid var(--line);border-radius:8px;padding:10px 14px}summary{cursor:pointer;font-weight:600}pre{padding:12px;overflow:auto;max-width:100%;border:1px solid var(--line);font-size:.8rem;line-height:1.6}code{font-size:.88em}.cite{font-size:.72em;padding:0 2px;white-space:nowrap}footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px}.source-list{padding-left:24px;font-size:.85rem}.source-list li{margin:1.2em 0}.source-list small{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{details{break-inside:avoid}body{font-size:11pt}nav{display:none}}
+</style></head><body><main><p class="status">技術早報｜2026-12-07｜進階證據</p><nav aria-label="閱讀版本"><a href="index.html">新手正文</a><a href="technical.html">進階證據</a><a href="../../index.html">歷期入口</a><a href="#article">開始閱讀</a></nav><h1>進階研究：System One、X25519MLKEM768、PostHog、MLX 與 CMS</h1><details id="contents"><summary>文章目錄</summary><nav><a href="#section-01">1｜System One：確認產品、版本與決策邊界</a><a href="#section-02">2｜X25519MLKEM768：規範與一次真實握手</a><a href="#section-03">3｜PostHog：身份連結、事件權威與資料外送</a><a href="#section-04">4｜MLX-LM：教學稽核、版本固定與實驗邊界</a><a href="#section-05">5｜CMS／PE：同一演算法不代表同一摘要值</a><a href="#section-06">6｜本輪實際做了什麼、沒有做什麼</a></nav></details><article id="article"><blockquote><p>研究於 2026-12-06 夜間。這份文件是新手正文的證據與限制，不是正式部署、完整模型評測或平台認證。實際網路握手與合成探針分開標示；沒有宣稱整夜持續運作。</p></blockquote>
+<h2 id="section-01">1｜System One：確認產品、版本與決策邊界</h2>
+<p>本輪把原始關鍵字「system one model」解讀為 TypeSafe 的 System One 類別與 Jev，因為官方直接使用此名稱。這是有來源的研究取徑，不是使用者已指認產品；心理學上的 System 1／System 2 與任何「快速小模型」不能直接視為同一產品。<a class="cite" href="#R01" aria-label="來源 R01">[R01]</a></p>
+<p>Jev 接收 state 與具型別的問題，提供 Choice、Score、Noul 等輸出；它不是一般文字生成介面。具約束的輸出格式只縮小語法與答案空間，不會保證語意判斷、資料來源或操作權限正確。<a class="cite" href="#R01" aria-label="來源 R01">[R01]</a></p>
+<h3>信心、機率與校準</h3>
+<p>Choice 的信心是最高選項機率與選項數的函數，不是跨題型共用的實際正確率。本輪依官方公式做代數驗算：</p>
+<pre><code>confidence = (n × p_max − 1) / (n − 1)
+p_max = (confidence × (n − 1) + 1) / n
+confidence=0.5：n=2 → p_max=0.75；n=3 → 2/3；n=10 → 0.55</code></pre>
+<p>這項驗算不包含 Jev API、標註資料或校準實測。把某筆輸出的機率當成可信決策依據，仍需要該版本在目標分布上的評估；分布變化與題目改寫不能只靠公式解決。<a class="cite" href="#R02" aria-label="來源 R02">[R02]</a></p>
+<p>查核時官方 Models 頁列出 Jev 1.14，並說明 <code>jev-latest</code> 是會移動的別名。若門檻是依某個版本評估的，應記錄實際回覆版本並以版本化 ID 重現，而不是假設別名永遠不變。本輪未呼叫服務，也沒有測延遲、價格總成本或自架能力。<a class="cite" href="#R03" aria-label="來源 R03">[R03]</a></p>
+<p>官方的模型弱點頁列出計數、數值精確度、日期比較、間接推理與選項順序等風險。該次取得的來源路徑含 1.13，不能用它宣稱新版每項缺陷的現況均已實測；但也沒有證據能說新版自動免除這些驗收需求。<a class="cite" href="#R04" aria-label="來源 R04">[R04]</a></p>
+<p>另找到研究者針對 <code>jev-1.13.0</code> 的公開預印本。本輪查閱其研究範圍與摘要作為對照，沒有重跑資料集，也不把其舊版、特定資料集結果外推為 1.14 的中文公司流程準確率。預印本不是本輪獨立複現或生產保證。<a class="cite" href="#R05" aria-label="來源 R05">[R05]</a></p>
+<h3>建議的驗收，而非已完成的評測</h3>
+<ul>
+<li>比較規則式分流、Jev 與原有聊天模型的結構化輸出，不只比較輸出格式。</li>
+<li>固定版本、題目、選項集合與資料切分；另做選項重排及缺少資訊的測試。</li>
+<li>分別量測整體與各類別錯誤、拒答／轉人工覆蓋率、延遲與端到端費用。</li>
+<li>算數與權限判斷留在確定性程式；模型答案不能自行構成退款或刪除授權。</li>
+</ul>
+<p>這裡的門檻選擇與驗收設計是研究建議；沒有私自啟用新的付費 API 或借用另一個配額帳戶。</p>
+<h2 id="section-02">2｜X25519MLKEM768：規範與一次真實握手</h2>
+<p>查核到的 RFC 10024 是 2026 年 8 月的 Standards Track 文件，適用 TLS 1.3 的 PQ/T 混合金鑰協商。不能因搜尋仍找得到較早草案，就把本次查核狀態寫成「只有草案」。一般混合框架見 RFC 9954，TLS 1.3 契約另見 RFC 9846。<a class="cite" href="#R06" aria-label="來源 R06">[R06]</a><a class="cite" href="#R07" aria-label="來源 R07">[R07]</a><a class="cite" href="#R08" aria-label="來源 R08">[R08]</a></p>
+<h3>位元組順序不能從名稱猜</h3>
+<p>X25519MLKEM768 的名稱先寫 X25519，但規範中的排列是 ML-KEM 部分在前。對這個群組：</p>
+<ul>
+<li>Client share：ML-KEM-768 encapsulation key 1184 bytes，加 X25519 share 32 bytes，共 1216 bytes。</li>
+<li>Server share：ML-KEM ciphertext 1088 bytes，加 X25519 share 32 bytes，共 1120 bytes。</li>
+<li>組合 shared secret：ML-KEM 32 bytes 在前、X25519 32 bytes 在後，共 64 bytes。</li>
+</ul>
+<p>這個順序有歷史原因；不可推廣成所有混合群組都先放 ML-KEM。本輪只以固定 bytes 測試長度與順序，沒有把它稱為 KEM 測試向量或自行實作密碼原語。<a class="cite" href="#R06" aria-label="來源 R06">[R06]</a></p>
+<h3>實際網路探針</h3>
+<p>本機預設 <code>/usr/bin/openssl</code> 是 LibreSSL 3.3.6；另有已安裝的 OpenSSL 3.6.2。實測使用後者，沒有安裝或替換任何工具。</p>
+<p>2026-12-06 23:37:04（UTC+8），使用以下參數對公開端點執行一次有逾時限制的握手：</p>
+<pre><code>openssl s_client -connect www.cloudflare.com:443
+  -servername www.cloudflare.com -groups X25519MLKEM768
+  -tls1_3 -brief -verify_return_error
+  -verify_hostname www.cloudflare.com</code></pre>
+<p>這是參數分行展示；重現時應合成同一條指令，並選擇確實支援該群組的執行檔。<code>s_client</code> 的驗證與群組選項依官方 CLI 文件，不把預設的「繼續連線」當作驗證成功。<a class="cite" href="#R09" aria-label="來源 R09">[R09]</a></p>
+<p>實際回傳 exit code 0，TLSv1.3、TLS_AES_256_GCM_SHA384、<code>Verification: OK</code>、已驗證對端名稱，以及 <code>Negotiated TLS1.3 group: X25519MLKEM768</code>。完整結果保存於 experiments.json。</p>
+<p><strong>重要判讀：</strong> brief 輸出中的 <code>Signature type: ecdsa_secp256r1_sha256</code> 是握手簽章的觀察，不能單憑它宣稱已解析 X.509 憑證本身的 issuer signatureAlgorithm。這次也不能證明全鏈憑證、瀏覽器、VPN、韌體或其他網路環境均支援後量子身分驗證。</p>
+<p>本輪沒有 TLS 封包擷取、效能 A/B、MTU／中介設備相容性或量子安全性證明；一次成功只建立窄範圍互通證據。</p>
+<h2 id="section-03">3｜PostHog：身份連結、事件權威與資料外送</h2>
+<p>前一期只建立四服務的角色與付款通知責任；這次延伸到資料品質與 SDK 邊界，不重做同一份服務介紹。</p>
+<p>官方身份流程區分匿名、前端已識別與其他識別層。應以穩定且正確的 distinct ID 連結；通用常數、錯誤 ID 或不同人共用同一 ID 會導致合併問題。登出時官方建議 <code>reset()</code>；<code>reset(true)</code> 另有重設 device ID 的語意，不應一律視為相同操作。<a class="cite" href="#R10" aria-label="來源 R10">[R10]</a><a class="cite" href="#R12" aria-label="來源 R12">[R12]</a><a class="cite" href="#R13" aria-label="來源 R13">[R13]</a></p>
+<h3>合成漏斗：數字相等不足以證明人對了</h3>
+<p>本輪固定資料的結果為：</p>
+<ul>
+<li>20 位合成使用者；可信後端付款名單為 10 人，轉換率 50%。</li>
+<li>分析事件共 12 筆；去重後也是 10 人，轉換率仍為 50%。</li>
+<li>但其中有 2 位誤報、2 位真正付費者被漏掉。</li>
+</ul>
+<p>這只是標準程式集合運算的反例，沒有載入 PostHog SDK、送事件或評測其去重引擎。它說明「兩個系統的總數一致」不代表事件完整性與業務身份一致；不能把分析事件當成開通會員或付款結算的權威。</p>
+<h3>退出捕捉不等於零連線</h3>
+<p>本次官方文件明確區分：退出捕捉會停新的事件、手動／自動捕捉與 session replay，但不影響功能旗標請求，且已排隊事件仍可能送出。因此需要驗證「完全不外送」時，不能只看 opt-out 的布林狀態。<a class="cite" href="#R11" aria-label="來源 R11">[R11]</a></p>
+<p>JavaScript SDK 有與頁面程式相同的存取能力；版本鎖定、SRI 完整性雜湊與 CSP 的作用邊界不同。只鎖主腳本版本，也不能直接宣稱所有動態下載都已被驗證。具體功能與版本需依採用的發行版逐一查核，本輪沒有替任何既有網站變更設定。<a class="cite" href="#R14" aria-label="來源 R14">[R14]</a></p>
+<p>建議驗收案例：匿名至登入連結、登出換人、多租戶相同 ID 防碰撞、拒絕同意後的實際網路清單、排隊事件、錄影遮罩與敏感欄位。這是待做的 SDK 整合驗收，不是本輪已完成的法律合規或資料不外送認證。</p>
+<h2 id="section-04">4｜MLX-LM：教學稽核、版本固定與實驗邊界</h2>
+<p>公開教學文章是本輪的研究入口，不是技術事實的最終依據。本輪將其 YAML 與官方 LORA.md、範例設定、CLI 及轉換實作交叉檢查。<a class="cite" href="#R15" aria-label="來源 R15">[R15]</a><a class="cite" href="#R16" aria-label="來源 R16">[R16]</a><a class="cite" href="#R18" aria-label="來源 R18">[R18]</a><a class="cite" href="#R19" aria-label="來源 R19">[R19]</a><a class="cite" href="#R20" aria-label="來源 R20">[R20]</a></p>
+<p>查核的 Apple <code>ml-explore/mlx-lm</code> commit：</p>
+<pre><code>3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca</code></pre>
+<p>不把 GitHub main 的當下內容誤稱為本機已安裝套件版本或特定正式 Release。</p>
+<h3>alpha／scale 的實際差別</h3>
+<p>提供的文章同時設定 <code>rank: 8</code>、<code>alpha: 16</code>、<code>dropout: 0.05</code>、<code>scale: 2.0</code>。查核的轉換函式以 rank、scale、dropout 呼叫 LoRA 層；<code>LoRALinear</code> 前向更新直接使用傳入的 scale。<a class="cite" href="#R16" aria-label="來源 R16">[R16]</a><a class="cite" href="#R17" aria-label="來源 R17">[R17]</a><a class="cite" href="#R20" aria-label="來源 R20">[R20]</a></p>
+<p>本輪以 AST 取出已檢視的單一官方函式，提供假的層物件與最少環境，執行三種設定分支：</p>
+<ul>
+<li>包含 scale 時，實際轉交 <code>r=8, scale=2.0, dropout=0.05</code>。</li>
+<li>只把 alpha 從 16 改成 1600，不改 scale，轉交參數不變。</li>
+<li>僅有 alpha、沒有 scale，該函式丟出要求 scale 的 KeyError。</li>
+</ul>
+<p><strong>這不是 MLX 實際轉換、矩陣運算或訓練驗證。</strong> 沒有載入 MLX、模型權重、資料集、optimizer 或 GPU 工作。函式來源與 SHA-256 留在結果中，避免把另寫的替代函式當成官方實作。</p>
+<p>文章原本有 scale，不能因此說整份 YAML 必定失敗；也不能因為常見 LoRA 使用 alpha/r，就推論該版本 MLX-LM 會自動採同一語意。<a class="cite" href="#R16" aria-label="來源 R16">[R16]</a><a class="cite" href="#R17" aria-label="來源 R17">[R17]</a></p>
+<h3>記憶體與最低可用驗收</h3>
+<p>實際讀取的主機是 Apple M4 Pro、24 GiB 統一記憶體。但本輪沒有查得此機 Metal 可用上限或測出可訓練的模型容量，不能把總記憶體乘 75% 當作測量結果。訓練還需要考慮活化值、序列長度、批次與適配器訓練狀態；官方文件的記憶體調整方向不能替代實測。<a class="cite" href="#R15" aria-label="來源 R15">[R15]</a><a class="cite" href="#R18" aria-label="來源 R18">[R18]</a></p>
+<p>可供後續小型實驗的驗收順序：</p>
+<ul>
+<li>先取得模型與資料使用授權；保留固定模型與工具版本，不上傳未授權公司內容。</li>
+<li>建立與訓練資料分離的評估題，並防止相同來源內容落入不同切分。</li>
+<li>保存原模型與掛載適配器的相同輸入結果，分別檢查目標改善與通用能力退步。</li>
+<li>記錄實際峰值記憶體、有效序列長度、速度與失敗重試，不只記錄 training loss。</li>
+<li>通過後才決定是否繼續訓練或 fuse；未實測前不承諾某種大小的模型必定能跑。</li>
+</ul>
+<p>本輪只完成文件與設定分支稽核，沒有完成實際本機微調或模型效果驗收。</p>
+<h2 id="section-05">5｜CMS／PE：同一演算法不代表同一摘要值</h2>
+<p>前一期已分開 PE image digest、內容 messageDigest、signedAttrs 的簽名輸入與憑證鏈。新進展是把 CMS 的後續更新納入，而不只重述 A0／31 標籤差別。<a class="cite" href="#R21" aria-label="來源 R21">[R21]</a><a class="cite" href="#R22" aria-label="來源 R22">[R22]</a></p>
+<p>RFC 8933 對內容與 signedAttrs 的摘要演算法一致性提出要求，並建議包含 CMSAlgorithmProtection。RFC 6211 定義該屬性。這裡要分清要求與建議，不把 SHOULD 寫成所有現有 Authenticode 均必備的 MUST。<a class="cite" href="#R22" aria-label="來源 R22">[R22]</a><a class="cite" href="#R23" aria-label="來源 R23">[R23]</a></p>
+<p>因此：</p>
+<ul>
+<li>eContent 與 signedAttrs 是不同內容，digest bytes 不應被要求相等。</li>
+<li>這不表示兩次摘要可以任意選不同演算法。</li>
+<li>這個 CMS 要求不等於 PE 內層 digest、各簽章與 TSA MessageImprint 的所有演算法都必須一律相同；要看各欄位與適用 profile。</li>
+<li>特別是 RFC 8933 的時間戳相容性說明，沒有要求 TimeStampToken 的 digest 演算法必須等於其內部 MessageImprint 演算法。<a class="cite" href="#R22" aria-label="來源 R22">[R22]</a></li>
+</ul>
+<h3>合成屬性檢查</h3>
+<p>本輪小型檢查器只處理指定的合成 DER 結構、固定 SHA-256 與必要屬性，不是完整 ASN.1 或 CMS 實作。實際通過的測試涵蓋：</p>
+<ul>
+<li>合法合成結構的簽名輸入標籤處理。</li>
+<li>內容變更與 content-type 不符的拒收。</li>
+<li>必要屬性缺少、重複或不允許的多值情況。</li>
+<li>非 data 內容缺少 signedAttrs。</li>
+<li>SET OF 編碼順序不符、尾端多餘位元組與不定長編碼。</li>
+</ul>
+<p>這些測試沒有執行真實公鑰驗簽、憑證鏈、撤銷、時間戳、PE image hash 或 Windows／UEFI 政策。不能拿探針通過宣稱平台接受，也不能把「一般 CMS 規則」直接當作所有 Authenticode 相容性的完整答案。<a class="cite" href="#R21" aria-label="來源 R21">[R21]</a><a class="cite" href="#R24" aria-label="來源 R24">[R24]</a><a class="cite" href="#R25" aria-label="來源 R25">[R25]</a></p>
+<p>PE 研究仍未結案：先前 overlay／特殊布局與平台對照缺口沒有因本輪測試消失。Windows WinVerifyTrust 及 UEFI 驗收須由實際目標平台與測試檔補證據。<a class="cite" href="#R24" aria-label="來源 R24">[R24]</a><a class="cite" href="#R25" aria-label="來源 R25">[R25]</a></p>
+<h2 id="section-06">6｜本輪實際做了什麼、沒有做什麼</h2>
+<ul>
+<li>18 項單元／分支／公式探針通過，0 失敗、0 錯誤、0 跳過；多個 subtest 不額外灌大測試總數。</li>
+<li>一次真實 OpenSSL TLS 握手成功；它是另列的網路探針，不混入 18 項合成與分支測試的數量。</li>
+<li>研究包含真實網路來源查核；合成探針與真實網路實測分開記錄。</li>
+<li>研究階段沒有 Jev API 或額外研究模型推論、模型下載、MLX 訓練、PostHog 部署或 Windows／UEFI 驗證，也沒有更新雲端任務或設定排程；閱讀網站發布與研究、平台驗收分開記錄。</li>
+<li>先前介紹與此次新進展分開；文件足夠不代表產品實作完成，文章產生也不等於公開網站可讀。</li>
+</ul>
+<p>來源完整性另有稽核：初次直接下載的數份 PostHog HTML 觸及讀取上限，沒有取得可供查核的完整正文，故不列為已查讀依據；改讀官方 GitHub 的 MDX 與其實際引用片段。HTTP 200、已存檔與已讀懂來源，是不同的證據層次。</p></article><details id="sources"><summary>來源與查核依據（按需展開）</summary><p class="meta">25 項引用，含一份作為稽核對象的公開教學。來源與日期分開記錄，不以引用數取代研究品質。</p><ol class="source-list"><li id="R01"><strong>R01</strong> <a rel="noreferrer" href="https://docs.typesafe.ai/concepts/system-one.md">TypeSafe：System One</a><small>一手來源｜產品定位、型別化判斷與限制</small></li><li id="R02"><strong>R02</strong> <a rel="noreferrer" href="https://docs.typesafe.ai/concepts/confidence.md">TypeSafe：Confidence</a><small>一手來源｜Choice 信心公式與機率的區別</small></li><li id="R03"><strong>R03</strong> <a rel="noreferrer" href="https://docs.typesafe.ai/models.md">TypeSafe：Models</a><small>一手來源｜版本化 ID、移動別名與當次文件狀態</small></li><li id="R04"><strong>R04</strong> <a rel="noreferrer" href="https://docs.typesafe.ai/model-jaggedness/jev-1.13.md">TypeSafe：Model jaggedness（來源路徑為 1.13）</a><small>一手來源｜已列出的模型弱點；非本輪新版實測</small></li><li id="R05"><strong>R05</strong> <a rel="noreferrer" href="https://arxiv.org/html/2609.37647">Evaluating and Benchmarking the System One Model Jev</a><small>一手來源｜預印本的研究範圍與版本；本輪未複現</small></li><li id="R06"><strong>R06</strong> <a rel="noreferrer" href="https://www.rfc-editor.org/rfc/rfc10024.txt">RFC 10024：TLS 1.3 混合金鑰協商</a><small>一手來源｜標準狀態、群組及位元組排列</small></li><li id="R07"><strong>R07</strong> <a rel="noreferrer" href="https://www.rfc-editor.org/rfc/rfc9954.txt">RFC 9954：TLS 混合金鑰交換框架</a><small>一手來源｜混合設計與適用界線</small></li><li id="R08"><strong>R08</strong> <a rel="noreferrer" href="https://www.rfc-editor.org/rfc/rfc9846.txt">RFC 9846：TLS 1.3</a><small>一手來源｜TLS 協定與認證／協商的不同責任</small></li><li id="R09"><strong>R09</strong> <a rel="noreferrer" href="https://docs.openssl.org/3.5/man1/openssl-s_client/">OpenSSL 官方 s_client 文件</a><small>一手來源｜群組、協定與驗證參數</small></li><li id="R10"><strong>R10</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/product-analytics/identify.mdx">PostHog 官方文件原始碼：Identifying users</a><small>一手來源｜匿名到已識別使用者的連結</small></li><li id="R11"><strong>R11</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/privacy/data-collection.mdx">PostHog 官方文件原始碼：Data collection</a><small>一手來源｜退出捕捉的範圍、旗標與排隊事件</small></li><li id="R12"><strong>R12</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/_snippets/identify-reset.mdx">PostHog 官方片段：Reset on logout</a><small>一手來源｜reset 與 reset(true) 的差別</small></li><li id="R13"><strong>R13</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/_snippets/identify-use-unique-ids.mdx">PostHog 官方片段：Unique IDs</a><small>一手來源｜身份碰撞與資料合併問題</small></li><li id="R14"><strong>R14</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/PostHog/posthog.com/master/contents/docs/libraries/js/security.mdx">PostHog 官方文件原始碼：JavaScript SDK security</a><small>一手來源｜版本、SRI、CSP 與動態載入邊界</small></li><li id="R15"><strong>R15</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/LORA.md">Apple MLX-LM：LORA.md（固定 commit）</a><small>一手來源｜官方微調文件與記憶體調整方向</small></li><li id="R16"><strong>R16</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/tuner/utils.py">Apple MLX-LM：tuner/utils.py（固定 commit）</a><small>一手來源｜實際傳遞的 LoRA 設定欄位</small></li><li id="R17"><strong>R17</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/tuner/lora.py">Apple MLX-LM：tuner/lora.py（固定 commit）</a><small>一手來源｜前向更新中 scale 的作用</small></li><li id="R18"><strong>R18</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/lora.py">Apple MLX-LM：lora.py（固定 commit）</a><small>一手來源｜CLI 預設值與訓練設定</small></li><li id="R19"><strong>R19</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/ml-explore/mlx-lm/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/examples/lora_config.yaml">Apple MLX-LM：官方 lora_config.yaml（固定 commit）</a><small>一手來源｜設定範例與欄位</small></li><li id="R20"><strong>R20</strong> <a rel="noreferrer" href="https://www.aiposthub.com/apple-mlx-lm-lora-local-fine-tuning-mac-guide-20261126/">公開 Mac MLX／LoRA 教學（稽核對象，非一手技術依據）</a><small>教學稽核對象（二手來源）｜比對文章的 YAML 與說明</small></li><li id="R21"><strong>R21</strong> <a rel="noreferrer" href="https://www.rfc-editor.org/rfc/rfc5652.txt">RFC 5652：Cryptographic Message Syntax</a><small>一手來源｜SignedData、signedAttrs 與 DER 規則</small></li><li id="R22"><strong>R22</strong> <a rel="noreferrer" href="https://www.rfc-editor.org/rfc/rfc8933.txt">RFC 8933：CMS Algorithm Identifier Protection 更新</a><small>一手來源｜相同 hash 演算法要求、屬性建議與時間戳例外</small></li><li id="R23"><strong>R23</strong> <a rel="noreferrer" href="https://www.rfc-editor.org/rfc/rfc6211.txt">RFC 6211：CMS Algorithm Identifier Protection</a><small>一手來源｜CMSAlgorithmProtection 定義</small></li><li id="R24"><strong>R24</strong> <a rel="noreferrer" href="https://learn.microsoft.com/en-us/windows/win32/api/wintrust/nf-wintrust-winverifytrust">Microsoft：WinVerifyTrust</a><small>一手來源｜平台驗證介面及其界線</small></li><li id="R25"><strong>R25</strong> <a rel="noreferrer" href="https://learn.microsoft.com/en-us/windows/win32/debug/pe-format">Microsoft：PE Format</a><small>一手來源｜PE 格式與 image hashing 參考，特殊布局仍有缺口</small></li></ol></details><details id="attachments"><summary>實測、方法與附件（按需展開）</summary><p>18 項小型分支／公式／合成探針，另有一次真實 TLS 握手。不是 Jev 效能評測、真正 MLX 微調、PostHog 部署或 Windows／UEFI 驗收。程式不會自動執行。</p><ul><li><a href="experiments.json">實測與探針結果 JSON</a></li><li><a href="probe_research.py" download>自有探針程式</a></li><li><a href="reproduce.md">重現條件與步驟</a></li><li><a href="reading-sources.json">引用與來源版本</a></li></ul></details><footer><nav><a href="index.html">新手正文</a><a href="technical.html">進階證據</a><a href="technical.md">Markdown 原文</a><a href="../../index.html">歷期入口</a></nav><p class="meta">研究於 2026-12-06 夜間；頁面不執行 JavaScript、不載入外部資源、不包含分析追蹤。網站測試不替代研究或平台驗收。</p></footer></main></body></html>

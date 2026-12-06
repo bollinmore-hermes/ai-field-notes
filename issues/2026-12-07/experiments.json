@@ -1,0 +1,91 @@
+{
+  "cms_fixture": {
+    "wire_tag": "a0",
+    "signature_input_tag": "31",
+    "different_digests": true,
+    "scope": "DER/attribute mechanics only; no key/certificate/PE/platform validation"
+  },
+  "choice_formula_only": {
+    "rows": [
+      {
+        "options": 2,
+        "confidence": 0.5,
+        "top_probability": 0.75
+      },
+      {
+        "options": 3,
+        "confidence": 0.5,
+        "top_probability": 0.6666666666666666
+      },
+      {
+        "options": 10,
+        "confidence": 0.5,
+        "top_probability": 0.55
+      }
+    ],
+    "jev_api_calls": 0,
+    "not_a_calibration_benchmark": true
+  },
+  "synthetic_funnel": {
+    "registered_people": 20,
+    "backend_paid": 10,
+    "analytics_raw_events": 12,
+    "analytics_unique_people": 10,
+    "false_positive_people": 2,
+    "missing_paid_people": 2,
+    "backend_conversion": 0.5,
+    "raw_event_conversion": 0.6,
+    "unique_person_conversion": 0.5,
+    "not_a_PostHog_SDK_test": true
+  },
+  "hybrid_layout": {
+    "client_bytes": 1216,
+    "server_bytes": 1120,
+    "secret_bytes": 64,
+    "order": "ML-KEM then X25519",
+    "synthetic_layout_only": true,
+    "not_KEM_cryptographic_vectors": true
+  },
+  "mlx_source_branch": {
+    "forwarded": [
+      {
+        "r": 8,
+        "scale": 2.0,
+        "dropout": 0.05
+      }
+    ],
+    "source_sha256": "e1260940a0e974ed573ae59f348254b46628be8633347e10818f28b76d7809da",
+    "scope": "Only inspected function plus fake layers; no MLX import, tensors, training, or benchmark"
+  },
+  "tests": {
+    "run": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "live_tls": {
+    "attempted": true,
+    "command": [
+      "/opt/homebrew/opt/openssl@3/bin/openssl",
+      "s_client",
+      "-connect",
+      "www.cloudflare.com:443",
+      "-servername",
+      "www.cloudflare.com",
+      "-groups",
+      "X25519MLKEM768",
+      "-tls1_3",
+      "-brief",
+      "-verify_return_error",
+      "-verify_hostname",
+      "www.cloudflare.com"
+    ],
+    "at": "2026-12-06T23:37:04.561334+08:00",
+    "exit_code": 0,
+    "verified": true,
+    "output": "Connecting to 104.16.123.96\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN=www.cloudflare.com\nHash used: SHA256\nSignature type: ecdsa_secp256r1_sha256\nVerification: OK\nVerified peername: www.cloudflare.com\nNegotiated TLS1.3 group: X25519MLKEM768\nDONE\n",
+    "scope": "One OpenSSL-to-public-server handshake. Not a Safari/Chrome/firmware or all-network test; not post-quantum certificate authentication."
+  },
+  "no_model_training_or_hosted_model_inference": true
+}
