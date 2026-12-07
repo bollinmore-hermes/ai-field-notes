@@ -15,7 +15,7 @@ ARCHIVE_HASHES = {'article.md': '4d000440bb442f0d7fcf80eb5ec314fccaa37f5aa1e88db
 
 class CurrentIssueTests(unittest.TestCase):
  def test_exact_issue_files_and_metadata(self):
-  self.assertEqual(json.loads((ROOT/'latest-issue.json').read_text())['path'],'issues/2026-12-07/')
+  self.assertEqual(json.loads((ROOT/'latest-issue.json').read_text())['path'],'issues/2026-12-08/')
   self.assertEqual({p.name for p in D.iterdir()}, {'beginner.md','technical.md','index.html','technical.html','reading-sources.json','experiments.json','probe_research.py','reproduce.md'})
  def test_home_promotes_new_issue_and_keeps_archives(self):
   text=(ROOT/'index.html').read_text();doc=Document(text)

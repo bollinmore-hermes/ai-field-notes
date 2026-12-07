@@ -1,6 +1,17 @@
 # AI Field Notes｜技術早報
 
-## 最新一期：2026-12-07 新手早報
+## 最新一期：2026-12-08 新手早報
+
+**NPU、INT4 對稱量化與 WebNN：模型縮小後，究竟在哪裡算？**
+
+- 新手正文：https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-08/
+- 進階證據：https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-08/technical.html
+- 17 項一手引用；20 項合成數值／格式測試；3 組實際 WebGPU 矩陣、96 個輸出。
+- 調查與實驗日期保留為 2026-12-07。沒有宣稱 WebNN graph、實體 NPU、真實語言模型品質或效能驗收。
+- 閱讀頁不執行 JavaScript；選擇性 GPU 示範在另一頁，按下按鈕才執行。同一組 fixture 的重跑不當成更多獨立案例。
+- 本期只新增文章與公開安全附件，不發布私人研究委託、任務識別碼、額度紀錄或第三方來源全文。
+
+## 2026-12-07 歷期：新手早報
 
 **System One／Jev、X25519MLKEM768、PostHog、Mac MLX／LoRA 與 PE／Authenticode。**
 
@@ -43,12 +54,12 @@
 
 ```sh
 python3 build.py
-python3 -m unittest test_site test_issue test_current -v
+python3 -m unittest test_site test_issue test_current test_dec8 -v
 ```
 
 - `build.py`：共用文字渲染與歷期文章產生器。
 - `build_issue.py`：保留 12/3 新手版與進階研究。
-- `build_current.py`／`latest-issue.json`：目前期刊與首頁產生器；完整重建不會把首頁退回歷期。
+- `build_current.py`／`build_dec8.py`／`latest-issue.json`：目前期刊與首頁產生器；完整重建不會把首頁退回歷期。
 - `style.css`：歷期共用版面。
 - `reader.css`：只套用新手頁與入口的閱讀樣式。
 - 測試分別檢查白話正文的結構、原研究保留、引用、附件、路徑、安全與重建一致性；不能以測試通過取代讀者是否理解的判斷。
@@ -57,6 +68,6 @@ Pages 從 `main` 根目錄發布；`.nojekyll` 停用 Jekyll。
 
 ## 證據與隱私邊界
 
-閱讀頁無 JavaScript、外部字型、分析追蹤或推論請求。程式附件只供下載，不會自動執行；GitHub Pages 託管仍可接收一般網站請求。
+閱讀頁無 JavaScript、外部字型、分析追蹤或推論請求。程式附件不會在閱讀頁自動執行；12/8 選擇性示範另頁、按鈕啟動。GitHub Pages 託管仍可接收一般網站請求。
 
 小型 Lean 診斷、合成付款通知／資料庫測試及 CMS／PE 檢查，不等於四服務真整合、WinVerifyTrust 或 UEFI 平台驗證。私有研究委託、任務識別碼、來源全文快取、驗收紀錄及測試私鑰不發布。

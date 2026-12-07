@@ -1,0 +1,19 @@
+{
+  "secureContext": true,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "webnnExposed": false,
+  "graphBuilderExposed": false,
+  "webgpuExposed": true,
+  "sourcePage": "https://www.w3.org/TR/2026/CRD-webnn-20261120/",
+  "gpuAdapterObtained": true,
+  "gpuInfo": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "description": ""
+  },
+  "shaderF16": true,
+  "browserProduct": "Chrome/158.0.8127.88",
+  "jsVersion": "15.8.62.31",
+  "browserFlagsChanged": false,
+  "modelDownloaded": false
+}

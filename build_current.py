@@ -55,6 +55,9 @@ def homepage(metadata):
 
 def build_current():
     metadata, directory = configuration()
+    if metadata['date'] == '2026-12-08':
+        from build_dec8 import build
+        return build(metadata, directory)
     sources = json.loads((directory/'reading-sources.json').read_text(encoding='utf-8'))
     outputs = {}
     for name, advanced in [('index.html',False),('technical.html',True)]:

@@ -1,0 +1,35 @@
+{
+  "scope": "Constructed perturbation example; not quantizer outputs or language-model accuracy",
+  "weights": [
+    0.04,
+    1.0
+  ],
+  "activation": [
+    100.0,
+    1.0
+  ],
+  "reference_output": 5.0,
+  "candidates": [
+    {
+      "candidate": "A",
+      "weights": [
+        0.0,
+        1.0
+      ],
+      "weight_mse": 0.0008,
+      "output": 1.0,
+      "absolute_output_error": 4.0
+    },
+    {
+      "candidate": "B",
+      "weights": [
+        0.04,
+        0.9
+      ],
+      "weight_mse": 0.0049999999999999975,
+      "output": 4.9,
+      "absolute_output_error": 0.09999999999999964
+    }
+  ],
+  "conclusion": "Lower weight MSE does not by itself guarantee lower output error on a chosen input."
+}

@@ -1,0 +1,53 @@
+{
+  "tests": {
+    "run": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "scope": "Synthetic arithmetic/layout and independent matrix oracle; not a model-quality, runtime-quantizer or NPU benchmark",
+  "symmetric_demo_contract": "maxabs/7; codes [-7,7]; Python ties-to-even; not claimed identical to all vendors",
+  "one_sided_fixture": {
+    "symmetric_mse": 0.0035714285714285718,
+    "asymmetric_mse": 7.896312771987667e-33
+  },
+  "outlier_fixture": {
+    "group64_mse": 0.0006562499999999999,
+    "group16_mse": 0.00014426020408163267
+  },
+  "packing": {
+    "logical": [
+      -1,
+      1
+    ],
+    "twos_complement_hex": "1f",
+    "biased_unsigned_hex": "97",
+    "wrong_biased_decode_of_twos": [
+      7,
+      -7
+    ]
+  },
+  "storage": {
+    "weights": 1024,
+    "group_size": 32,
+    "packed_weight_bytes": 512,
+    "scale_bytes": 128,
+    "total_weight_and_scale_bytes": 640,
+    "fp16_weight_bytes": 2048,
+    "fp16_to_packed_ratio": 3.2,
+    "excludes": "zero-point tensors, graph metadata, alignment, activations, KV cache and runtime buffers"
+  },
+  "tiny_native_layout": {
+    "k": 3,
+    "n": 2,
+    "block_size": 16,
+    "packed_weight_bytes": 16,
+    "fp32_scales_bytes": 8,
+    "total_weight_scale_bytes": 24,
+    "original_fp16_weights_bytes": 12
+  },
+  "network_calls": 0,
+  "model_downloads": 0,
+  "npu_execution": false
+}

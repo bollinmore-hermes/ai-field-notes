@@ -1,0 +1,51 @@
+{
+  "operand_types": {
+    "published_CRD_20261120": [
+      "float32",
+      "float16",
+      "int32",
+      "uint32",
+      "int64",
+      "uint64",
+      "int8",
+      "uint8",
+      "bfloat16",
+      "float8e4m3"
+    ],
+    "editor_draft_pinned": [
+      "float32",
+      "float16",
+      "int32",
+      "uint32",
+      "int64",
+      "uint64",
+      "int8",
+      "uint8",
+      "bfloat16",
+      "float8e4m3"
+    ],
+    "chromium_pinned": [
+      "float32",
+      "float16",
+      "int32",
+      "uint32",
+      "int64",
+      "uint64",
+      "int8",
+      "uint8",
+      "int4",
+      "uint4"
+    ]
+  },
+  "ort_pinned": "05962210373bf46cd07cf0d58c9867316e7768f5",
+  "ort_matmulnbits_contains_uint4_constant": true,
+  "ort_decomposition": {
+    "dequantizeLinear": true,
+    "reshape": true,
+    "slice": true,
+    "transpose": true,
+    "matmul": true
+  },
+  "ort_default_4bit_zero_point_is_8": true,
+  "scope": "Static snapshot comparison, not a successful WebNN runtime or NPU test"
+}

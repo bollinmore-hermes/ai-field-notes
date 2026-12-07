@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,"><link rel="canonical" href="https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-08/technical.html"><title>NPU、INT4 與 WebNN：機制、版本差異與實驗證據 | AI Field Notes</title><style>
+:root{color-scheme:light dark;--bg:#fafaf7;--fg:#202824;--muted:#58645d;--line:#d5dfd8;--accent:#155b45}
+@media(prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e8eee9;--muted:#b5c2b8;--line:#3b4b40;--accent:#8edbb7}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.85 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}main{max-width:820px;margin:auto;padding:24px 20px 56px}h1{font-size:1.65rem;line-height:1.45;margin:12px 0 20px}h2{font-size:1.35rem;line-height:1.5;margin-top:2.3em;scroll-margin-top:16px}h3{font-size:1.1rem;margin-top:1.8em}p{margin:1em 0}a{color:var(--accent);text-underline-offset:3px}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}small,.status,.meta{color:var(--muted);font-size:.85rem}.status{border-left:3px solid var(--accent);padding-left:12px;margin:0 0 12px}blockquote{border-left:2px solid var(--line);margin:1em 0;padding-left:14px;color:var(--muted);font-size:.9rem}li{margin:.6em 0}details{margin:24px 0;border:1px solid var(--line);border-radius:8px;padding:10px 14px}summary{cursor:pointer;font-weight:600}pre{padding:12px;overflow:auto;max-width:100%;border:1px solid var(--line);font-size:.8rem;line-height:1.6}code{font-size:.88em}.cite{font-size:.72em;padding:0 2px;white-space:nowrap}footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px}.source-list{padding-left:24px;font-size:.85rem}.source-list li{margin:1.2em 0}.source-list small{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{details{break-inside:avoid}body{font-size:11pt}nav{display:none}}
+</style></head><body><main><p class="status">技術早報｜2026-12-08｜進階證據</p><nav aria-label="閱讀版本"><a href="index.html">新手正文</a><a href="technical.html">進階證據</a><a href="../../index.html">歷期入口</a><a href="#article">開始閱讀</a></nav><h1>NPU、INT4 與 WebNN：機制、版本差異與實驗證據</h1><details id="contents"><summary>文章目錄（選讀）</summary><nav><a href="#section-01">1｜本輪到底回答什麼？</a><a href="#section-02">2｜對稱量化的零點，與檔案裡的 8，不一定矛盾</a><a href="#section-03">3｜分組、極端值與品質：三個不同問題</a><a href="#section-04">4｜封裝格式：同樣的數字，可能完全不同的 byte</a><a href="#section-05">5｜工具鏈限制要連同範圍一起讀</a><a href="#section-06">6｜WebNN：規範、原始碼與已安裝瀏覽器分開看</a><a href="#section-07">7｜實驗：20 項數值測試與 96 個實際 GPU 輸出</a><a href="#section-08">8｜真正採用前的驗收與停止條件</a></nav></details><article id="article"><blockquote><p>2026-12-08 技術早報｜來源與實驗於 2026-12-07 夜間取得。這是正文的進階附件，不是實體 NPU 或語言模型評測。</p></blockquote>
+<h2 id="section-01">1｜本輪到底回答什麼？</h2>
+<p>這次延續 WebNN 的裝置選擇與後端支援問題，新增四個層次：量化數學、位元封裝、算子與 API 轉接，以及可觀測的硬體執行。舊文章的名詞介紹不是本輪主要成果。</p>
+<ul>
+<li><strong>文件證據：</strong> Intel 的 GenAI NPU 匯出限制確實包含對稱 4-bit，但適用範圍是指定工具鏈，不是全部 NPU。<a class="cite" href="#R01" aria-label="來源 R01">[R01]</a></li>
+<li><strong>版本證據：</strong> 固定日期的 WebNN 候選稿、固定 commit 的編輯稿、Chromium IDL 與 ONNX Runtime 轉接程式存在具體差異。<a class="cite" href="#R07" aria-label="來源 R07">[R07]</a><a class="cite" href="#R08" aria-label="來源 R08">[R08]</a><a class="cite" href="#R09" aria-label="來源 R09">[R09]</a><a class="cite" href="#R10" aria-label="來源 R10">[R10]</a><a class="cite" href="#R11" aria-label="來源 R11">[R11]</a></li>
+<li><strong>數值證據：</strong> 20 項合成算術、格式與矩陣 oracle 測試通過，0 failures、0 errors、0 skips；獨立 NumPy 對照有實際執行，不是跳過。</li>
+<li><strong>執行證據：</strong> WebGPU 實際執行 3 組合成矩陣、讀回 96 個輸出，全數符合預設容差。</li>
+<li><strong>證據上限：</strong> 沒有執行真實語言模型、ONNX Runtime session、WebNN graph、Intel／Qualcomm NPU 或 Core ML 模型，也沒有模型品質、速度、耗電的比較數據。</li>
+</ul>
+<p>「研究完成」指上述範圍已查核並交付，不是所有平台與模型都已驗收。來源快照證明的是當時文件與程式的內容，不自動證明某個已安裝版本的行為。</p>
+<h2 id="section-02">2｜對稱量化的零點，與檔案裡的 8，不一定矛盾</h2>
+<p>先用常見仿射形式理解量化。此處是機制說明，不代表任意工具的 bit-exact 實作：<a class="cite" href="#R04" aria-label="來源 R04">[R04]</a></p>
+<pre><code>q = clip(round(x / s) + z, qmin, qmax)
+x_hat = s × (q - z)</code></pre>
+<p>其中 s 是正的縮放尺度，z 是零點，q 是儲存的整數。對稱量化以零作為數學中心；用 signed 整數表示時，常可令 z 為 0。非對稱量化可以平移零點，把刻度分配到資料所在區間。<a class="cite" href="#R02" aria-label="來源 R02">[R02]</a><a class="cite" href="#R04" aria-label="來源 R04">[R04]</a></p>
+<p>但「數學上以零為中心」和「檔案是否採 unsigned 儲存」是兩件事。假設 signed 值 q 對應到 unsigned 值 u=q+8，就會得到：</p>
+<pre><code>x_hat = s × q = s × (u - 8)</code></pre>
+<p>因此，對稱的 signed 數值若轉成偏移的 UINT4 表示，真實零可能存成 8。這不能光憑「zero point 是 8」就斷言壓縮一定不是對稱。必須先確認零點所屬的表示域。</p>
+<p>本輪查到的 ONNX Runtime WebNN MatMulNBits 實作，4-bit 預設零點分支確實使用 8；這是指定 commit 的靜態程式證據，不是已成功建立 WebNN graph。<a class="cite" href="#R11" aria-label="來源 R11">[R11]</a></p>
+<h3>為什麼有些實作偏好對稱？</h3>
+<p>先假設整個內積共用同一個尺度與零點；分組時逐組套用。只量化權重時，一個 dot product 可以展開成：</p>
+<pre><code>sum_i a_i × [s × (q_i - z)]
+  = s × sum_i (a_i × q_i) - s × z × sum_i a_i</code></pre>
+<p>在 signed、零點為零的形式中，第二項消失，能讓某些實作更簡單。但實際 kernel 可以融合、重新編碼或利用硬體處理修正；<strong>這個代數式不是對稱量化必然更快的效能證明。</strong></p>
+<h3>教材的 [-7,7] 不等於所有 INT4 實作</h3>
+<p>ONNX 的 signed INT4 可表示 [-8,7]。本次教學量化器刻意使用 maxabs/7、碼值 [-7,7] 和 Python ties-to-even rounding，讓正負端點容易理解；封裝測試另外完整涵蓋 [-8,7] 的 16 個值。<a class="cite" href="#R03" aria-label="來源 R03">[R03]</a></p>
+<p>這份程式不是 NNCF、ONNX Runtime 或任意廠商量化器的複製品。端點、縮放估計、捨入與校準方法不同時，輸出 byte 不相同是可能的，不能只因都叫 INT4 就宣稱相容。</p>
+<h2 id="section-03">3｜分組、極端值與品質：三個不同問題</h2>
+<h3>3.1 固定合成資料的算術結果</h3>
+<p><code>numeric-results.json</code> 保存了以下數值：</p>
+<ul>
+<li>單邊正值資料：對稱教材量化 MSE 為 0.0035714285714285718；該合成例子的非對稱量化 MSE 約為 7.90e-33。</li>
+<li>大量小值加一個極端值的資料：group64 的 MSE 約 0.00065625；group16 約 0.00014426020408163267。</li>
+</ul>
+<p>這些反例說明：可用刻度是否浪費、極端值是否拉大尺度，以及分組方式，都能影響數值誤差。<strong>它們不證明非對稱或較小分組在所有模型中比較好。</strong> 後端限制與額外的縮放資料也要一起考慮。<a class="cite" href="#R02" aria-label="來源 R02">[R02]</a></p>
+<h3>3.2 權重 MSE 並不是輸出品質的充分條件</h3>
+<p><code>activation-counterexample.json</code> 是一個刻意建構的權重擾動反例，不是實際量化器的輸出：</p>
+<pre><code>原權重 w = [0.04, 1.0]
+輸入 a   = [100.0, 1.0]
+原輸出   = dot(a,w) = 5.0
+
+近似 A = [0.0, 1.0]
+權重 MSE = 0.0008；輸出 1.0；輸出絕對誤差 4.0
+
+近似 B = [0.04, 0.9]
+權重 MSE 約 0.005；輸出 4.9；輸出絕對誤差約 0.1</code></pre>
+<p>A 的平均權重誤差較小，卻改壞了輸入放大 100 倍的位置。這證明「只看權重 MSE」不足以保證某個輸入上的輸出誤差較低。</p>
+<p>AWQ 論文以 activation distribution 找重要通道，並調整尺度來保護重要權重；這是相關方法的研究動機之一。本輪只核對論文陳述，沒有執行 AWQ、TinyChat 或任何論文效能數據。<a class="cite" href="#R17" aria-label="來源 R17">[R17]</a></p>
+<h3>3.3 真實模型還缺什麼？</h3>
+<p>至少需要代表實際用途的校準與獨立評估資料、壓縮前後的任務結果，以及可重現的模型／工具版本。即使平均損失接近，也應檢查關鍵任務是否出現退化。本輪沒有取得這一層證據，不以小矩陣誤差代替它。</p>
+<h2 id="section-04">4｜封裝格式：同樣的數字，可能完全不同的 byte</h2>
+<p>ONNX 的通用 INT4 tensor 與特定算子的 block layout 不能混為一談。ONNX 文件規範兩個 4-bit 值在 byte 內的配置；MatMulNBits 另有區塊與尺度形狀契約。<a class="cite" href="#R03" aria-label="來源 R03">[R03]</a><a class="cite" href="#R06" aria-label="來源 R06">[R06]</a></p>
+<p>本輪自有程式用 low-nibble-first，對 logical values [-1,+1] 做兩種表示：</p>
+<pre><code>two&#x27;s-complement：-1 -&gt; F，+1 -&gt; 1，byte = 0x1F
+偏移 unsigned： -1 -&gt; 7，+1 -&gt; 9，byte = 0x97</code></pre>
+<p>兩者都可以正確表示相同 logical values，但不能交換 decoder。拿偏移 decoder 解讀 0x1F，得到 [7,-7]，不是 [-1,+1]。</p>
+<p>20 項測試包含全 16 個 signed 碼、兩種格式 round trip、奇數長度、錯誤 decoder、無效輸入，以及矩陣排列對照。這只驗證自有程式的明確契約，不代表已通過任意 runtime 的模型載入。</p>
+<h3>為什麼不是四倍？</h3>
+<p>教學容量模型使用 1,024 個權重、group32 和 FP32 scale：</p>
+<pre><code>FP16 原權重：1,024 × 2 bytes = 2,048 bytes
+4-bit packed 權重：512 bytes
+32 個 FP32 scale：128 bytes
+合計：640 bytes
+2,048 / 640 = 3.2</code></pre>
+<p>此計算未包含 zero-point tensor、運算圖、對齊、activation、KV cache 與 runtime buffers，不是整體模型記憶體估計。</p>
+<p>另外按 MatMulNBits 的區塊形狀契約試算 K=3、N=2、block_size=16：packed weights 16 bytes，加 FP32 scales 8 bytes，共 24 bytes，原本 FP16 weights 只有 12 bytes。這是小矩陣 padding 反例，不是大型模型壓縮效果的推論。<a class="cite" href="#R06" aria-label="來源 R06">[R06]</a></p>
+<h2 id="section-05">5｜工具鏈限制要連同範圍一起讀</h2>
+<h3>Intel OpenVINO GenAI 的 NPU 匯出</h3>
+<p>本輪讀到的 2026 文件要求對稱壓縮、4-bit weight format、group size 為 -1 或 128，以及 ratio 1.0；NF4 與硬體世代的支援限制也要一起看。文件對較小模型與較大模型的分組選擇另有建議，不能省略條件。<a class="cite" href="#R01" aria-label="來源 R01">[R01]</a></p>
+<p>下面只是列出相關選項，<strong>不是本輪執行過的轉換命令，也不是跨平台可用的完整指令</strong>：</p>
+<pre><code>--weight-format int4 --sym --group-size 128 --ratio 1.0</code></pre>
+<p>group size -1 在這套工具語境指通道級分組；128 是每組大小。<code>ratio</code> 是工具的權重壓縮參數，不表示 activation、KV cache 與模型全部狀態也都變成 4-bit。<a class="cite" href="#R01" aria-label="來源 R01">[R01]</a><a class="cite" href="#R02" aria-label="來源 R02">[R02]</a></p>
+<h3>ONNX 與 ONNX Runtime 不是同一層</h3>
+<p>ONNX 定義 tensor 型別與算子；ONNX Runtime 再透過 execution provider 把運算分配給後端。某個 ONNX opset 支援型別，不代表每個 provider、裝置或已安裝版本都能執行。<a class="cite" href="#R03" aria-label="來源 R03">[R03]</a><a class="cite" href="#R04" aria-label="來源 R04">[R04]</a><a class="cite" href="#R05" aria-label="來源 R05">[R05]</a></p>
+<p>同樣地，圖中有低位元權重，不代表物理運算單元直接執行 INT4 dot product。執行路徑可能先解量化，再使用浮點運算。本輪的實際 WebGPU 程式就是一個具體可查的例子。</p>
+<h3>QNN 與 Core ML：不要把「允許裝置」當成「全圖放置」</h3>
+<p>ORT QNN 文件包含形狀限制、特定算子／型別支援、CPU fallback 控制，以及預設把 graph I/O 量化／解量化節點放在 CPU 的選項。這說明必須逐條讀設定；不能只因某處出現 CPU，就斷言整個模型沒用 NPU，也不能因 session 成功就斷言全圖都在 NPU。<a class="cite" href="#R14" aria-label="來源 R14">[R14]</a></p>
+<p>這不是對 Qualcomm 晶片全部 INT4 能力的判斷，本輪只分析該 ORT provider 文件。</p>
+<p>Apple 的 <code>cpuAndNeuralEngine</code> 明確允許 CPU 和 Neural Engine，但排除 GPU；<code>all</code> 則允許所有可用運算單元。這些選項不能代替實際模型的運算放置紀錄。本輪沒有載入 Core ML 模型或驗證 Neural Engine placement。<a class="cite" href="#R15" aria-label="來源 R15">[R15]</a><a class="cite" href="#R16" aria-label="來源 R16">[R16]</a></p>
+<h2 id="section-06">6｜WebNN：規範、原始碼與已安裝瀏覽器分開看</h2>
+<h3>固定版本，不用「最新」掩蓋差異</h3>
+<p>本輪比較：</p>
+<ul>
+<li>WebNN Candidate Recommendation Draft，2026-11-20。這不是最終 W3C Recommendation。<a class="cite" href="#R07" aria-label="來源 R07">[R07]</a></li>
+<li>編輯稿 commit <code>12dc7d9582ec30069b3b0e7fa0364dddec61277c</code>。<a class="cite" href="#R08" aria-label="來源 R08">[R08]</a></li>
+<li>Chromium commit <code>beeab1e42b37cfd049662f971f1f973ae2321d9d</code>。<a class="cite" href="#R09" aria-label="來源 R09">[R09]</a><a class="cite" href="#R10" aria-label="來源 R10">[R10]</a></li>
+<li>ONNX Runtime commit <code>05962210373bf46cd07cf0d58c9867316e7768f5</code>。<a class="cite" href="#R11" aria-label="來源 R11">[R11]</a><a class="cite" href="#R12" aria-label="來源 R12">[R12]</a></li>
+</ul>
+<p>前兩份 WebNN 快照的 MLOperandDataType 列出 float32、float16、int32、uint32、int64、uint64、int8、uint8、bfloat16、float8e4m3，沒有 int4／uint4。Chromium 這份 IDL 快照則包含 int4／uint4，列舉與前兩份不同。<a class="cite" href="#R07" aria-label="來源 R07">[R07]</a><a class="cite" href="#R08" aria-label="來源 R08">[R08]</a><a class="cite" href="#R09" aria-label="來源 R09">[R09]</a></p>
+<p>可支持的結論是「這些版本的規範與實作快照不相同」。不能據此聲稱所有 WebNN 實作都拒絕 INT4，也不能聲稱現有瀏覽器一定開放 Chromium 快照裡的所有功能。</p>
+<h3>裝置選項甚至連預設要求都不同</h3>
+<p>規範快照使用 accelerated 偏好，涵蓋 CPU 以外的加速可能性，不是 NPU 專用保證。Chromium 的上述 options IDL 則仍列 deviceType 與 cpu／gpu／npu，預設值為 cpu。<a class="cite" href="#R08" aria-label="來源 R08">[R08]</a><a class="cite" href="#R10" aria-label="來源 R10">[R10]</a></p>
+<p>ORT 的教學和轉接程式也使用相應的裝置選項。這些是版本相容性問題，不能只憑某個選項被接受就判定實際裝置；也不能把規範與實作的差異，直接描述成未測試 runtime 的 bug。<a class="cite" href="#R12" aria-label="來源 R12">[R12]</a><a class="cite" href="#R13" aria-label="來源 R13">[R13]</a></p>
+<h3>低位元算子可能被拆成多個運算</h3>
+<p>本輪固定 commit 的 MatMulNBits WebNN builder 有 UINT4 常數路徑、預設 4-bit 零點 8，並可看到解量化、reshape、slice、transpose 和 matmul 的建圖步驟。<a class="cite" href="#R11" aria-label="來源 R11">[R11]</a></p>
+<p>這證明轉接實作中有相關處理；它不證明本機建立過該圖、裝置支援全部節點，或最後使用原生 INT4 ALU。是否融合與如何執行，還需要後端與 profiling 證據。</p>
+<h2 id="section-07">7｜實驗：20 項數值測試與 96 個實際 GPU 輸出</h2>
+<h3>環境與能力探針</h3>
+<p>可用瀏覽器的探針在安全來源下觀察到 WebNN 未暴露、WebGPU 可用。取得的 adapter 資訊是 vendor <code>apple</code>、architecture <code>metal-3</code>。這是這次環境的觀察，不是所有 macOS 或 Chrome 版本的能力表，也不是 Apple Neural Engine 測試。</p>
+<p>沒有更改 browser flags、安裝 NPU SDK、下載模型或修改全域安全設定。</p>
+<h3>Python 算術與 oracle</h3>
+<p><code>int4_lab.py</code> 的 20 項 unittest 實際執行，0 failures、0 errors、0 skips。除了 packing、量化與容量反例，NumPy 獨立矩陣對照驗證了產生給 GPU 的預期結果。</p>
+<p>教學程式使用 Python 3.9+ 的標準庫；NumPy 是可選的獨立矩陣 oracle。若要重現本輪「20 項、0 skips」的完整條件，則需已有 NumPy，否則相關測試會明確跳過。程式會拒絕覆蓋既有結果，應複製到新的測試資料夾執行；詳見 <code>reproduce.md</code>。本輪沒有為此安裝新依賴。</p>
+<h3>WebGPU 實際 compute／readback</h3>
+<p>程式由外部明確載入合成 fixture 後才執行。GPU shader 從 u32 buffer 拆出每個 4-bit signed 值，再乘上 FP32 scale，使用 f32 乘法與累加。</p>
+<ul>
+<li>三組 shape 都是 M=4、K=32、N=8，每組 32 個輸出。</li>
+<li>group size 依序為 16、16、32。</li>
+<li>最大絕對誤差依序是 0、9.685754776000977e-7、1.0039657354354858e-6。</li>
+<li>每個輸出的判定門檻為 <code>abs_error &lt;= 1e-4 + 1e-5 × abs(reference)</code>，執行前就寫入程式，不是看到結果才調整。</li>
+<li>96 個輸出沒有不符合容差的項目；shader compilation messages 為空、validation error 為 null、uncaptured errors 為空。</li>
+<li>GPU buffer 的 packed weights 各 128 bytes，scale 分別 64、64、32 bytes；此處只比較權重與 scale，沒有當成總 GPU 記憶體。</li>
+</ul>
+<p><code>gpu-results-attempt1.json</code> 保存每個 actual／expected 值與誤差摘要。這些成功條件只覆蓋自有的合成矩陣與封裝格式。</p>
+<h3>不能把這份結果叫什麼？</h3>
+<ul>
+<li>不是 native INT4 ALU 吞吐量測試：shader 明確使用 f32 算術。</li>
+<li>不是 WebNN 驗收：沒有呼叫 WebNN。</li>
+<li>不是 NPU 驗收：WebGPU adapter 不能當成 NPU 證據。</li>
+<li>不是 ONNX Runtime benchmark：沒有建立 ORT session。</li>
+<li>不是語言模型品質、速度或功耗測試：沒有執行模型，也沒有收集相應指標。</li>
+</ul>
+<h2 id="section-08">8｜真正採用前的驗收與停止條件</h2>
+<p>這是下一階段的驗收設計，<strong>不是已完成項目</strong>：</p>
+<ul>
+<li>1. 固定模型、壓縮參數、資料集、硬體／驅動與 runtime 版本，先確認模型與 SDK 的授權和用途。</li>
+<li>2. 用小型但具有代表性的真實工作負載，確認輸出與壓縮前基準；不要只測是否能建立 session。</li>
+<li>3. 明確設定允許的後端與 fallback 政策，保存每段運算的實際放置及不支援原因。CPU 執行主控或前後處理，與核心網路退回 CPU 是不同事情。</li>
+<li>4. 分別量測編譯／首次執行、首字延遲、穩定生成、峰值記憶體與功耗；保存輸入長度、生成長度及測試條件。</li>
+<li>5. 若品質門檻不過、硬體放置不可觀測、驅動或型別不相容，就先停在該關卡。不要只因程式仍能產生答案就報告 NPU 測試成功。</li>
+</ul>
+<p>本輪沒有進行這些真實模型步驟，未提出購買硬體、安裝 SDK 或修改裝置設定的建議。現在最有價值的結論，是知道該向哪一層索取證據，而不是把「4-bit 檔案」「接受 NPU 參數」與「NPU 已在算」視為同一件事。</p></article><details id="sources"><summary>來源與查核依據（選讀）</summary><p class="meta">17 項一手引用；包含規範與實作的不同版本快照，不以引用數取代研究品質。第三方來源全文不隨文章散布。</p><ol class="source-list"><li id="R01"><strong>R01</strong> <a rel="noreferrer" href="https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html">Intel：OpenVINO GenAI on NPU</a><small>指定工具鏈的對稱 4-bit、分組與匯出限制</small><small>來源快照 SHA-256：ee43148de633ef5f937db4687b7895e58a4e8c9a4e979e404715da5d8624707a</small></li><li id="R02"><strong>R02</strong> <a rel="noreferrer" href="https://docs.openvino.ai/2026/openvino-workflow/model-optimization-guide/weight-compression/4-bit-weight-quantization.html">Intel：4-bit Weight Quantization</a><small>對稱／非對稱、分組、壓縮與品質取捨</small><small>來源快照 SHA-256：c247106698ad1e1ac48ea543024bc624f0b44bf4ada9847a9e8c0a27b1f10b6c</small></li><li id="R03"><strong>R03</strong> <a rel="noreferrer" href="https://onnx.ai/onnx/technical/int4.html">ONNX：4-bit Integer Types</a><small>INT4 型別範圍與 tensor 位元封裝</small><small>來源快照 SHA-256：cc4fd9b090eb23662ea4974a1dd46ad36dae2f8a09de471299172f86110410af</small></li><li id="R04"><strong>R04</strong> <a rel="noreferrer" href="https://onnx.ai/onnx/operators/onnx__QuantizeLinear.html">ONNX：QuantizeLinear</a><small>縮放、零點、捨入與型別契約</small><small>來源快照 SHA-256：d0feb3d53f2d076c7f7fac82f8464c87395a7d3a495c3e3e050a3d48624443b2</small></li><li id="R05"><strong>R05</strong> <a rel="noreferrer" href="https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html">ONNX Runtime：Quantization</a><small>模型量化與 runtime／provider 的區別</small><small>來源快照 SHA-256：104a6b995ac0a5c33ef399adb79294e8c123ca0099e0be43909a3339ff3ae206</small></li><li id="R06"><strong>R06</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/microsoft/onnxruntime/main/docs/ContribOperators.md">ONNX Runtime：MatMulNBits 算子契約</a><small>低位元權重的區塊形狀與縮放資料</small><small>來源快照 SHA-256：1447604e396bf5247497b076c188ecfd0decb5f96daeb701722724a5e069f9fa</small></li><li id="R07"><strong>R07</strong> <a rel="noreferrer" href="https://www.w3.org/TR/2026/CRD-webnn-20261120/">W3C：WebNN 候選建議草稿，2026-11-20</a><small>固定日期的公開規範、運算元型別</small><small>來源快照 SHA-256：793675784cb0e0fbc7d71b28ee80f4892dbba93fa08373ece55f3a15240ec061</small></li><li id="R08"><strong>R08</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/webmachinelearning/webnn/12dc7d9582ec30069b3b0e7fa0364dddec61277c/index.bs">WebNN：固定 commit 編輯稿</a><small>與公開草稿及實作對照的型別／裝置偏好</small><small>來源快照 SHA-256：f863ad57459ed0e387059c36ac65939089f754616f493796db5c42239803ceed</small></li><li id="R09"><strong>R09</strong> <a rel="noreferrer" href="https://chromium.googlesource.com/chromium/src/+/beeab1e42b37cfd049662f971f1f973ae2321d9d/third_party/blink/renderer/modules/ml/webnn/ml_operand_descriptor.idl">Chromium：固定 commit 運算元型別 IDL</a><small>實作快照中的 INT4／UINT4 列舉</small><small>來源快照 SHA-256：dfd4a816057336bfbeeca084ed1ae5087bc43df57cb92e4d089dd24a20c75958</small></li><li id="R10"><strong>R10</strong> <a rel="noreferrer" href="https://chromium.googlesource.com/chromium/src/+/beeab1e42b37cfd049662f971f1f973ae2321d9d/third_party/blink/renderer/modules/ml/ml_context_options.idl">Chromium：固定 commit Context Options IDL</a><small>deviceType、powerPreference 與預設要求</small><small>來源快照 SHA-256：1ff0fa64163ef8fffb5754c74ede24e5b7accd9ccad4907302c43bf1c12a518c</small></li><li id="R11"><strong>R11</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/microsoft/onnxruntime/05962210373bf46cd07cf0d58c9867316e7768f5/onnxruntime/core/providers/webnn/builders/impl/matMulNBits_op_builder.cc">ONNX Runtime：固定 commit MatMulNBits WebNN Builder</a><small>UINT4、預設零點與拆解建圖步驟</small><small>來源快照 SHA-256：1919621ca21dc16fc8c9297f09a70860367bcb48d0d45dc9850c45c6df9bb4a3</small></li><li id="R12"><strong>R12</strong> <a rel="noreferrer" href="https://raw.githubusercontent.com/microsoft/onnxruntime/05962210373bf46cd07cf0d58c9867316e7768f5/js/web/lib/wasm/jsep/backend-webnn.ts">ONNX Runtime：固定 commit WebNN Backend</a><small>原生 context 呼叫與裝置選項轉接</small><small>來源快照 SHA-256：9c3084f75586365aa68a7ffe395c16bb57b064a621020e4675e41e8a45022484</small></li><li id="R13"><strong>R13</strong> <a rel="noreferrer" href="https://onnxruntime.ai/docs/tutorials/web/ep-webnn.html">ONNX Runtime：WebNN Execution Provider 教學</a><small>使用條件、裝置選項與 fallback</small><small>來源快照 SHA-256：ce3e8f5bbcdf1226a05935f1f550712d0afe3781cbf1962de362b4ebcf2c3aa9</small></li><li id="R14"><strong>R14</strong> <a rel="noreferrer" href="https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html">ONNX Runtime：QNN Execution Provider</a><small>形狀／型別限制、CPU fallback 與 I/O 量化選項</small><small>來源快照 SHA-256：ee34f715ebd9c7a9533f03c9299740e45d17e5a0cac6637f689389433ed78809</small></li><li id="R15"><strong>R15</strong> <a rel="noreferrer" href="https://developer.apple.com/documentation/coreml/mlcomputeunits/cpuandneuralengine">Apple：MLComputeUnits.cpuAndNeuralEngine</a><small>允許 CPU 與 Neural Engine，不含 GPU</small><small>來源快照 SHA-256：dd1f20915e2fe71728b15be812c6ee565164229f85ca268372ae130e3be5a1b6</small></li><li id="R16"><strong>R16</strong> <a rel="noreferrer" href="https://developer.apple.com/documentation/coreml/mlcomputeunits/all">Apple：MLComputeUnits.all</a><small>允許所有可用 compute units，不是全圖放置證據</small><small>來源快照 SHA-256：a1ffb25e6e56e987d31b99e17e66d73d10398a88d8d02e40c8f12b6207ef48eb</small></li><li id="R17"><strong>R17</strong> <a rel="noreferrer" href="https://arxiv.org/abs/2306.00978v6">AWQ：Activation-aware Weight Quantization，arXiv v6</a><small>依 activation distribution 保護重要通道的研究動機</small><small>來源快照 SHA-256：9dff00562057b8cb1a15fe177f6ee909bc61e1811155001d5694584a063415de</small></li></ol></details><details id="attachments"><summary>實驗、方法與附件（選讀）</summary><p>20 項合成數值／格式測試；3 組 WebGPU 矩陣、96 個輸出。不是 WebNN、NPU、語言模型品質或效能驗收。閱讀頁不執行程式；GPU 示範要另開頁面並主動按下按鈕。</p><ul><li><a href="reproduce.md">重現條件與步驟</a></li><li><a href="gpu-demo.html">選擇性 WebGPU 示範</a></li><li><a href="numeric-results.json">20 項數值測試結果</a></li><li><a href="gpu-results-attempt1.json">96 個 GPU 實測輸出</a></li><li><a href="activation-counterexample.json">權重 MSE 反例</a></li><li><a href="reading-sources.json">完整來源版本與 hash</a></li><li><a href="int4_lab.py" download>自有 Python 實驗程式</a></li><li><a href="gpu_int4_lab.js" download>自有 WebGPU 程式</a></li></ul></details><footer><nav><a href="index.html">新手正文</a><a href="technical.html">進階證據</a><a href="technical.md">Markdown 原文</a><a href="../../index.html">歷期入口</a></nav><p class="meta">研究於 2026-12-07 夜間；閱讀頁無 JavaScript、外部字型或分析追蹤。小型 GPU 實驗不是 NPU 或模型效能驗收。</p></footer></main></body></html>
