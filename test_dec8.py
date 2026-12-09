@@ -10,10 +10,12 @@ EXPECTED={'beginner.md','technical.md','index.html','technical.html','reading-so
 
 class Dec8Tests(unittest.TestCase):
  def test_current_metadata_and_home(self):
-  meta=json.loads((ROOT/'latest-issue.json').read_text());self.assertEqual(meta['date'],'2026-12-08');self.assertEqual(meta['path'],'issues/2026-12-08/')
+  meta=json.loads((ROOT/'latest-issue.json').read_text());self.assertEqual(meta['path'],'issues/'+meta['date']+'/')
   text=(ROOT/'index.html').read_text();doc=Document(text)
   for href in ['issues/2026-12-08/','issues/2026-12-08/technical.html','issues/2026-12-07/','issues/2026-12-03/','deep-research.html']:self.assertIn(href,doc.links)
-  self.assertLess(text.index('<h1>NPU'),text.index('System One'))
+  self.assertIn(meta['path'],doc.links);self.assertIn(meta['path']+'technical.html',doc.links)
+  self.assertLess(text.index('aria-label="最新早報"'),text.index('歷期文章'))
+  self.assertIn('<h1>NPU',(D/'index.html').read_text())
  def test_exact_issue_files(self):
   self.assertEqual({p.name for p in D.iterdir()},EXPECTED)
  def test_routes_and_anchors(self):
@@ -67,7 +69,9 @@ class Dec8Tests(unittest.TestCase):
   paths=sorted(ROOT.rglob('*.html'));before={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
   subprocess.run([sys.executable,str(ROOT/'build.py')],check=True,capture_output=True)
   after={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths};self.assertEqual(before,after)
-  self.assertIn('閱讀 12/8 新手早報',(ROOT/'index.html').read_text())
+  metadata=json.loads((ROOT/'latest-issue.json').read_text())
+  self.assertIn(metadata['path'],Document((ROOT/'index.html').read_text()).links)
+  self.assertIn('2026.12.08',(ROOT/'index.html').read_text())
  def test_honest_limits_survive_publication(self):
   text=(D/'technical.md').read_text()
   for term in ['沒有執行真實語言模型','不是 native INT4 ALU','不是 WebNN 驗收','不是 NPU 驗收','不是 ONNX Runtime benchmark']:self.assertIn(term,text)

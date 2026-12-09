@@ -1,6 +1,17 @@
 # AI Field Notes｜技術早報
 
-## 最新一期：2026-12-08 新手早報
+## 最新一期：2026-12-10 新手早報
+
+**WebGPU／WebNN、ONNX Runtime、OpenVINO GenAI；X25519、ML-KEM 與 ML-DSA。**
+
+- 新手正文：https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-10/
+- 進階證據：https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-10/technical.html
+- 查核於 2026-12-09 夜間，20 項一手引用，另有只讀環境盤點。
+- 本輪沒有執行 ONNX 模型、OpenVINO GenAI、密碼運算或新 TLS 握手；沒有把規範行為當本機結果。
+- 延伸新舊 plugin／provider 路徑、生成流程分層、X25519／KEM／簽章職責、原始編碼尺寸與隱式拒絕。
+- 只發布來源對照、證據分類與文章；不發布未執行的實驗草稿、私人控制紀錄、憑證或第三方全文快取。
+
+## 2026-12-08 歷期：新手早報
 
 **NPU、INT4 對稱量化與 WebNN：模型縮小後，究竟在哪裡算？**
 
@@ -54,12 +65,12 @@
 
 ```sh
 python3 build.py
-python3 -m unittest test_site test_issue test_current test_dec8 -v
+python3 -m unittest test_site test_issue test_current test_dec8 test_dec10 -v
 ```
 
 - `build.py`：共用文字渲染與歷期文章產生器。
 - `build_issue.py`：保留 12/3 新手版與進階研究。
-- `build_current.py`／`build_dec8.py`／`latest-issue.json`：目前期刊與首頁產生器；完整重建不會把首頁退回歷期。
+- `build_current.py`／各期產生器（`build_dec8.py`、`build_dec10.py`）／`latest-issue.json`：目前期刊與首頁產生器；完整重建不會把首頁退回歷期。
 - `style.css`：歷期共用版面。
 - `reader.css`：只套用新手頁與入口的閱讀樣式。
 - 測試分別檢查白話正文的結構、原研究保留、引用、附件、路徑、安全與重建一致性；不能以測試通過取代讀者是否理解的判斷。

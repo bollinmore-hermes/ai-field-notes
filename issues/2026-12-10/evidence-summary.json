@@ -1,0 +1,57 @@
+{
+  "method": "Primary-source research with read-only environment inventory",
+  "research_date": "2026-12-09",
+  "capability_inventory": {
+    "python": "3.14.9",
+    "onnxruntime": "1.31.0",
+    "numpy": "2.5.4",
+    "reported_available_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "openvino_python_module_found": false,
+    "openssl_cli_version": "OpenSSL 3.6.2 7 Apr 2026",
+    "openssl_help_only": true,
+    "scope": "Python environment used by research tools; not all host interpreters or virtual environments"
+  },
+  "new_execution": {
+    "model_inference": false,
+    "openvino_genai": false,
+    "cryptographic_operations": false,
+    "key_generation": false,
+    "tls_handshake": false,
+    "npu_placement": false,
+    "model_or_crypto_test_count": 0
+  },
+  "standard_parameter_sizes_not_measurements": {
+    "X25519": {
+      "public_bytes": 32,
+      "shared_secret_bytes": 32
+    },
+    "ML-KEM-768": {
+      "public_bytes": 1184,
+      "private_bytes": 2400,
+      "ciphertext_bytes": 1088,
+      "shared_secret_bytes": 32,
+      "claimed_security_category": 3
+    },
+    "ML-DSA-87": {
+      "public_bytes": 2592,
+      "private_bytes": 4896,
+      "signature_bytes": 4627,
+      "claimed_security_category": 5
+    }
+  },
+  "source_derived_behavior_not_local_results": [
+    "KEM implicit rejection",
+    "TLS all-zero-secret requirement",
+    "ORT provider partitioning",
+    "OpenVINO plugin registration workflow"
+  ],
+  "prior_work_not_new_results": [
+    "2026-12-07 hybrid TLS handshake",
+    "2026-12-08 synthetic WebGPU matrices"
+  ],
+  "unexecuted_probe_scripts_published": false
+}
