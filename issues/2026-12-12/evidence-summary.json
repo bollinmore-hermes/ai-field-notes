@@ -1,0 +1,18 @@
+{
+  "research_date": "2026-12-11",
+  "report_date": "2026-12-12",
+  "investigator": {
+    "model": "Qwen3.5 9B",
+    "publisher": "mlx-community",
+    "quantization": "4-bit",
+    "engine": "MLX",
+    "route_alias": "overnight-investigator"
+  },
+  "accepted_handoffs": 8,
+  "attempts_including_preserved_failures": 14,
+  "application_experiments_performed": false,
+  "model_benchmark_performed": false,
+  "conceptual_examples_only": true,
+  "private_source_cache_published": false,
+  "prior_sources_retrieved_again": false
+}

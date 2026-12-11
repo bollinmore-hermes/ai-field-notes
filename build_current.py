@@ -55,6 +55,9 @@ def homepage(metadata):
 
 def build_current():
     metadata, directory = configuration()
+    if metadata['date'] == '2026-12-12':
+        from build_dec12 import build
+        return build(metadata, directory)
     if metadata['date'] == '2026-12-10':
         from build_dec10 import build
         return build(metadata, directory)

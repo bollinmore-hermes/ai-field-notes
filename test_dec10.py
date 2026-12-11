@@ -9,11 +9,11 @@ ARCHIVES={'issues/2026-12-03/beginner.md': '7b5e5732f696cb5208f3ef1da493eef462d2
 EXPECTED={'beginner.md','technical.md','index.html','technical.html','reading-sources.json','evidence-summary.json','methods.md'}
 class Dec10Tests(unittest.TestCase):
  def test_current_issue_and_home(self):
-  m=json.loads((ROOT/'latest-issue.json').read_text());self.assertEqual(m['date'],'2026-12-10');self.assertEqual(m['path'],'issues/2026-12-10/')
+  m=json.loads((ROOT/'latest-issue.json').read_text());self.assertEqual(m['path'],'issues/'+m['date']+'/');self.assertTrue((ROOT/m['path']/'index.html').is_file())
   text=(ROOT/'index.html').read_text();d=Document(text)
   for term in ['WebGPU','WebNN','ONNX Runtime','OpenVINO GenAI','X25519','ML-KEM','ML-DSA']:self.assertIn(term,text)
   for href in ['issues/2026-12-10/','issues/2026-12-10/technical.html','issues/2026-12-08/','issues/2026-12-07/','issues/2026-12-03/','deep-research.html','intro.html']:self.assertIn(href,d.links)
-  self.assertLess(text.index('閱讀 12/10'),text.index('歷期文章'))
+  self.assertLess(text.index('aria-label="最新早報"'),text.index('歷期文章'))
  def test_exact_public_files(self):self.assertEqual({p.name for p in D.iterdir()},EXPECTED)
  def test_sources_and_complete_citation_coverage(self):
   refs=json.loads((D/'reading-sources.json').read_text());ids={s['id'] for s in refs};self.assertEqual(len(refs),20);self.assertEqual(len(ids),20)

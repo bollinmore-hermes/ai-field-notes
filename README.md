@@ -1,5 +1,16 @@
 # AI Field Notes｜技術早報
 
+## Latest issue: December 12, 2026 — English beginner edition
+
+Browser AI, Cryptography, Messaging and Firmware: What Counts as Success?
+
+- Beginner: https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-12/
+- Advanced evidence: https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-12/technical.html
+- Research collected December 11; eight accepted handoffs, preserved gaps and conceptual examples, no new application experiments.
+- Investigator: Qwen3.5 9B, four-bit MLX. Main performed semantic review and English editorial writing.
+- Rebuild with `python3 build.py`; run the existing suite plus `test_dec12`.
+
+
 ## 最新一期：2026-12-10 新手早報
 
 **WebGPU／WebNN、ONNX Runtime、OpenVINO GenAI；X25519、ML-KEM 與 ML-DSA。**
