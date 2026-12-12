@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "title": "OAuth 2.0 and OpenID Connect overview | Okta Developer Okta Dev",
+    "url": "https://developer.okta.com/docs/concepts/oauth-openid/",
+    "kind": "一手來源",
+    "primary": true,
+    "supports": "roles",
+    "retrieved_at": "2026-12-12T14:38:35.470518+00:00",
+    "cache_sha256": "4f468126ccc040806411b192197940137daed153a9ef80b250761282b5f9bcaf",
+    "excerpt_only": true,
+    "evidence_role": "Official source, saved excerpt; concept review, not an executed integration"
+  },
+  {
+    "id": "R02",
+    "title": "How OpenID Connect Works - OpenID Foundation",
+    "url": "https://openid.net/developers/how-connect-works/",
+    "kind": "一手來源",
+    "primary": true,
+    "supports": "roles",
+    "retrieved_at": "2026-12-12T14:38:47.946689+00:00",
+    "cache_sha256": "6eccdfc1989b3f5c5b7fc780f5f1f25835ff626cb8007df0aa57d15de75f6119",
+    "excerpt_only": true,
+    "evidence_role": "Official source, saved excerpt; concept review, not an executed integration"
+  },
+  {
+    "id": "R03",
+    "title": "Validate JSON Web Tokens - Auth0 Docs",
+    "url": "https://auth0.com/docs/secure/tokens/json-web-tokens/validate-json-web-tokens",
+    "kind": "一手來源",
+    "primary": true,
+    "supports": "validation",
+    "retrieved_at": "2026-12-12T14:39:12.485240+00:00",
+    "cache_sha256": "7e1b060dd156ae2ac337d674d25432f44a3dd1d683d1810fd02edc896bef0942",
+    "excerpt_only": true,
+    "evidence_role": "Official source, saved excerpt; concept review, not an executed integration"
+  },
+  {
+    "id": "R04",
+    "title": "Validate Access Tokens - Auth0 Docs",
+    "url": "https://auth0.com/docs/secure/tokens/access-tokens/validate-access-tokens",
+    "kind": "一手來源",
+    "primary": true,
+    "supports": "validation",
+    "retrieved_at": "2026-12-12T14:39:23.184355+00:00",
+    "cache_sha256": "89a4726fa2a4a2ebd093af01a2477d7b031dd53ee3b62e29a3429df921eeb879",
+    "excerpt_only": true,
+    "evidence_role": "Official source, saved excerpt; concept review, not an executed integration"
+  },
+  {
+    "id": "R05",
+    "title": "Authorization Code Flow with Proof Key for Code Exchange (PKCE) - Auth0 Docs",
+    "url": "https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce",
+    "kind": "一手來源",
+    "primary": true,
+    "supports": "flow",
+    "retrieved_at": "2026-12-12T14:39:44.340390+00:00",
+    "cache_sha256": "b098a38461e93f293d52f0e9ec61ef703c6e791792f51484d87e27c5308d30a1",
+    "excerpt_only": true,
+    "evidence_role": "Official source, saved excerpt; concept review, not an executed integration"
+  },
+  {
+    "id": "R06",
+    "title": "How Logout Works on Auth0 - Auth0 Docs",
+    "url": "https://auth0.com/docs/authenticate/login/logout",
+    "kind": "一手來源",
+    "primary": true,
+    "supports": "flow",
+    "retrieved_at": "2026-12-12T14:39:54.098806+00:00",
+    "cache_sha256": "8f99b8ecab1522dcdc8d381dcc70dbd16682f9683358cf70f5888f065bd1d590",
+    "excerpt_only": true,
+    "evidence_role": "Official source, saved excerpt; concept review, not an executed integration"
+  },
+  {
+    "id": "R07",
+    "title": "Validate Access Tokens | Okta Developer Okta Dev",
+    "url": "https://developer.okta.com/docs/guides/validate-access-tokens/main/",
+    "kind": "一手來源",
+    "primary": true,
+    "supports": "claims-check",
+    "retrieved_at": "2026-12-12T14:41:58.856025+00:00",
+    "cache_sha256": "f32ec5a0e633796f7669c19c52d5352bc24dd546501d8706e147dbdced7364b6",
+    "excerpt_only": true,
+    "evidence_role": "Official source, saved excerpt; concept review, not an executed integration"
+  }
+]

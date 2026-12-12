@@ -1,0 +1,13 @@
+{
+  "research_date": "2026-12-12",
+  "edition_date": "2026-12-13",
+  "prepared_date": "2026-12-12",
+  "investigator": "Qwen3.5 9B, 4-bit MLX",
+  "accepted_handoffs": 4,
+  "local_model_calls": 15,
+  "official_searches": 4,
+  "source_reads": 7,
+  "application_security_tests_executed": false,
+  "credentials_collected": false,
+  "examples": "conceptual"
+}

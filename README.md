@@ -1,5 +1,15 @@
 # AI Field Notes｜技術早報
 
+## Latest: December 13 edition — prepared December 12
+
+SSO, OAuth, OpenID Connect and JWT: From Login to a Safe API Request.
+
+- Beginner: https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-13/
+- Advanced: https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-13/technical.html
+- Official-source local research and semantic review; conceptual examples, not a deployed authentication service.
+- Published in advance when verified. Rebuild: `python3 build.py`; include `test_dec13` in the website test suite.
+
+
 ## Latest issue: December 12, 2026 — English beginner edition
 
 Browser AI, Cryptography, Messaging and Firmware: What Counts as Success?
