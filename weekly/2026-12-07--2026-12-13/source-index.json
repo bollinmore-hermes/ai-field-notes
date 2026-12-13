@@ -1,0 +1,37 @@
+[
+  {
+    "id": "W1",
+    "edition_date": "2026-12-07",
+    "url": "https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-07/",
+    "input_sha256": "903fa14de957251592de959049e289e6c5499b0bddf282f3eb41b4daf5d34c14",
+    "status": "published source edition"
+  },
+  {
+    "id": "W2",
+    "edition_date": "2026-12-08",
+    "url": "https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-08/",
+    "input_sha256": "7d51f22c8ee71dd30667a63bf650919b364cfd75ab50167da747c1e01bb133d8",
+    "status": "published source edition"
+  },
+  {
+    "id": "W3",
+    "edition_date": "2026-12-10",
+    "url": "https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-10/",
+    "input_sha256": "869a257d1ec14530a99048646279234ab1a2477552a48d65338e3ab5fd8466a8",
+    "status": "published source edition"
+  },
+  {
+    "id": "W4",
+    "edition_date": "2026-12-12",
+    "url": "https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-12/",
+    "input_sha256": "e88678454668b7d09ed56447777d08226d019824cab13ab6f1683c821df09d4a",
+    "status": "published source edition"
+  },
+  {
+    "id": "W5",
+    "edition_date": "2026-12-13",
+    "url": "https://bollinmore-hermes.github.io/ai-field-notes/issues/2026-12-13/",
+    "input_sha256": "d2600e10244027fb90b19ea011b298d78416186f312caf4f1729e82cf1577f9b",
+    "status": "published source edition"
+  }
+]

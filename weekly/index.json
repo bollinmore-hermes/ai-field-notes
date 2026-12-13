@@ -1,0 +1,14 @@
+{
+  "reports": [
+    {
+      "period": "2026-12-07--2026-12-13",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "prepared": "2026-12-13",
+      "title": "Weekly Research: Local AI, Digital Trust, Identity and Reliable Systems",
+      "directory": "weekly/2026-12-07--2026-12-13/",
+      "public_sources": 5,
+      "markdown_sha256": "6335d5c60b6c14cbdf7fd0079ad5729e79ce4c066878bcfcd81fe6211fbc4ce2"
+    }
+  ]
+}

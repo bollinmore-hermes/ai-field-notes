@@ -1,5 +1,13 @@
 # AI Field Notes｜技術早報
 
+## Weekly research reports
+
+- December 7–13, 2026: https://bollinmore-hermes.github.io/ai-field-notes/weekly/2026-12-07--2026-12-13/
+- Weekly archive: https://bollinmore-hermes.github.io/ai-field-notes/weekly/
+- Public weekly versions include published-source synthesis only; private validation artifacts and source/control caches are excluded.
+- `python3 build.py` rebuilds weekly pages and the additive homepage entry. The approved PDF is a pre-rendered artifact; regenerate and verify it when the weekly Markdown changes. Include `test_weekly` in the website test suite.
+
+
 ## Latest: December 13 edition — prepared December 12
 
 SSO, OAuth, OpenID Connect and JWT: From Login to a Safe API Request.

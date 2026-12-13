@@ -141,7 +141,10 @@ def build_page(deep):
 def build():
     from build_issue import build_latest
     from build_current import build_current
-    print(json.dumps([build_page(True), build_page(False), build_latest(), build_current()], ensure_ascii=False))
+    results = [build_page(True), build_page(False), build_latest(), build_current()]
+    from build_weekly import build_weekly
+    results.append(build_weekly())
+    print(json.dumps(results, ensure_ascii=False))
 
 
 if __name__ == '__main__':
