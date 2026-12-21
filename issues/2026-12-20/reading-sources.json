@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "title": "WebSocket - Web APIs | MDN MDN MDN Mozilla",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+    "kind": "一手來源",
+    "supports": "WebSocket connection/data API; not a job persistence contract",
+    "retrieved_at": "2026-12-20T13:38:47.125304+00:00",
+    "excerpt_only": false,
+    "evidence_role": "WebSocket connection/data API; not a job persistence contract; official-source excerpt captured December 20, 2026",
+    "cache_sha256": "3245a11d5bfce463b25f33e70d974f57d76065d9f321c8d117a5fdca37a50998"
+  },
+  {
+    "id": "R02",
+    "title": "WebSocket: close event - Web APIs | MDN MDN MDN Mozilla",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/close_event",
+    "kind": "一手來源",
+    "supports": "Close event meaning",
+    "retrieved_at": "2026-12-20T13:38:53.792570+00:00",
+    "excerpt_only": false,
+    "evidence_role": "Close event meaning; official-source excerpt captured December 20, 2026",
+    "cache_sha256": "719b8980b270ef7fc478b27cc9b852dd06c832513fedff81086fff1eb373ca37"
+  },
+  {
+    "id": "R03",
+    "title": "WebSocket: message event - Web APIs | MDN MDN MDN Mozilla",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/message_event",
+    "kind": "一手來源",
+    "supports": "Incoming message event meaning",
+    "retrieved_at": "2026-12-20T13:38:59.458357+00:00",
+    "excerpt_only": false,
+    "evidence_role": "Incoming message event meaning; official-source excerpt captured December 20, 2026",
+    "cache_sha256": "5530fe4ef9aa35ef6121f1d69fd2b5eadd5575f0d6ec5f71d4416cb7caaa30d8"
+  },
+  {
+    "id": "R04",
+    "title": "Consumer Acknowledgements and Publisher Confirms | RabbitMQ",
+    "url": "https://www.rabbitmq.com/docs/confirms",
+    "kind": "一手來源",
+    "supports": "Independent publisher-confirm and consumer-acknowledgement boundaries",
+    "retrieved_at": "2026-12-20T13:39:26.998578+00:00",
+    "excerpt_only": true,
+    "evidence_role": "Independent publisher-confirm and consumer-acknowledgement boundaries; official-source excerpt captured December 20, 2026",
+    "cache_sha256": "8b1f70b3a494f1c42309e6984169d921b8aa136a43cc9ad85993152b274c2a4b"
+  },
+  {
+    "id": "R05",
+    "title": "Reliability Guide | RabbitMQ",
+    "url": "https://www.rabbitmq.com/docs/reliability",
+    "kind": "一手來源",
+    "supports": "Handling and acknowledgement ownership; excerpted scope",
+    "retrieved_at": "2026-12-20T13:39:38.095793+00:00",
+    "excerpt_only": true,
+    "evidence_role": "Handling and acknowledgement ownership; excerpted scope; official-source excerpt captured December 20, 2026",
+    "cache_sha256": "faa17f41aaa3f734b86038283a503e974fe529ae83a6471091164d52a25d292a"
+  },
+  {
+    "id": "R06",
+    "title": "RabbitMQ tutorial - Work Queues | RabbitMQ",
+    "url": "https://www.rabbitmq.com/tutorials/tutorial-two-python",
+    "kind": "一手來源",
+    "supports": "Consumer failure before acknowledgement and requeue/redelivery in the tutorial workflow",
+    "retrieved_at": "2026-12-20T13:42:17.045319+00:00",
+    "excerpt_only": true,
+    "evidence_role": "Consumer failure before acknowledgement and requeue/redelivery in the tutorial workflow; official-source excerpt captured December 20, 2026",
+    "cache_sha256": "a7600cc65b622c1bd1cdf3a9d2ed5f5f8284d6e07bbdfe94aadbc99ac4e2061d"
+  }
+]

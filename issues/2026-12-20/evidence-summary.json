@@ -1,0 +1,14 @@
+{
+  "research_date": "2026-12-20",
+  "publication_date": "2026-12-21",
+  "classification": "official-source research and explicitly conceptual architecture",
+  "references": 6,
+  "new_application_experiments": 0,
+  "limitations": [
+    "No RabbitMQ deployment or WebSocket application",
+    "No injected failures or exactly-once benchmark",
+    "No verified complete restart-durability configuration"
+  ],
+  "frozen_beginner_sha256": "e977458672547060333c3341d15b5064bf8f66a534f94cb83b59354f73f3c63e",
+  "frozen_technical_sha256": "e8f737ab2121ba714ae4cfda9133690cdd9621b27862224fa2dacd3ec186786a"
+}

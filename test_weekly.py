@@ -16,7 +16,7 @@ class WeeklyTests(unittest.TestCase):
   h=(D/'index.html').read_text();doc=Document(h);self.assertNotIn('script',doc.tags);self.assertNotIn('iframe',doc.tags)
   self.assertEqual(len(doc.ids),len(set(doc.ids)));self.assertNotRegex(h,r'<details[^>]*\bopen\b');self.assertNotIn('Local deliverable, not publicly published',h)
  def test_entry_and_daily_contract_preserved(self):
-  m=json.loads((ROOT/'latest-issue.json').read_text());self.assertEqual(m['date'],'2026-12-13')
+  m=json.loads((ROOT/'latest-issue.json').read_text());self.assertEqual(m['date'],'2026-12-20')
   self.assertIn('weekly/2026-12-07--2026-12-13/',Document((ROOT/'index.html').read_text()).links)
   self.assertIn('2026-12-07--2026-12-13/',Document((ROOT/'weekly/index.html').read_text()).links)
   for p in (ROOT/'issues').glob('*/*'):
