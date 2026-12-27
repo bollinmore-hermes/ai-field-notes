@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "title": "/omniauth/omniauth/master/README.md",
+    "url": "https://raw.githubusercontent.com/omniauth/omniauth/master/README.md",
+    "evidence_role": "Official-source excerpt; not an executed application test",
+    "cache_sha256": "608043ace27db2496be421f587cea4eaea542b2974fce6e2e8deb3dc46f19f24",
+    "retrieved_at": "2026-12-27T06:32:50.800129+00:00",
+    "excerpt_only": true
+  },
+  {
+    "id": "R02",
+    "title": "Authorization Code Flow with Proof Key for Code Exchange (PKCE) - Auth0 Docs",
+    "url": "https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce",
+    "evidence_role": "Official-source excerpt; not an executed application test",
+    "cache_sha256": "7985e9c4cfea16052a4ef4869187ba1ee53ebb82d3db61f7c63402002eab2879",
+    "retrieved_at": "2026-12-27T06:33:01.633138+00:00",
+    "excerpt_only": true
+  }
+]

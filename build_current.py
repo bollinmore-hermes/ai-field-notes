@@ -55,6 +55,9 @@ def homepage(metadata):
 
 def build_current():
     metadata, directory = configuration()
+    if metadata.get('renderer') == 'nightly-v1':
+        from build_nightly import build
+        return build(metadata, directory)
     if metadata['date'] == '2026-12-20':
         from build_dec20 import build
         return build(metadata, directory)

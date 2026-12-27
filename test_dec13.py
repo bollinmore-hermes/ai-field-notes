@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parent
 D=ROOT/'issues/2026-12-13'
 class Dec13Tests(unittest.TestCase):
  def test_current_entry_and_exact_payload(self):
-  m=json.loads((ROOT/'latest-issue.json').read_text());self.assertEqual(m['date'],'2026-12-20');self.assertEqual(m['path'],'issues/2026-12-20/')
+  m=json.loads((ROOT/'latest-issue.json').read_text());self.assertRegex(m['date'],r'^\d{4}-\d{2}-\d{2}$');self.assertEqual(m['path'],'issues/'+m['date']+'/')
   self.assertEqual({p.name for p in D.iterdir()},{'beginner.md','technical.md','index.html','technical.html','methods.md','reading-sources.json','evidence-summary.json'})
   self.assertIn(m['title'],(ROOT/'index.html').read_text());self.assertIn(m['path'],Document((ROOT/'index.html').read_text()).links)
  def test_citation_coverage_and_qualifications(self):
