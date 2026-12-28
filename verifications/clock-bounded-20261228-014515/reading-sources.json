@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "title": "/docs/product-analytics/capture-events.md",
+    "url": "https://posthog.com/docs/product-analytics/capture-events.md",
+    "evidence_role": "Official-source excerpt; not an executed application test",
+    "cache_sha256": "665b611765c1c01c52b6f4781cf020331eba423ed0001b478b5fcb836009962b",
+    "retrieved_at": "2026-12-28T01:48:29.952303+00:00",
+    "excerpt_only": true
+  },
+  {
+    "id": "R02",
+    "title": "/docs/product-analytics/identify.md",
+    "url": "https://posthog.com/docs/product-analytics/identify.md",
+    "evidence_role": "Official-source excerpt; not an executed application test",
+    "cache_sha256": "8bec5b355461e5295f55be9a77a514ac315ebd776c0c368ccd5c017dabd3d0cb",
+    "retrieved_at": "2026-12-28T01:48:36.534464+00:00",
+    "excerpt_only": true
+  }
+]

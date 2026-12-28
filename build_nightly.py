@@ -10,6 +10,9 @@ def build(meta,directory):
   text=page((directory/('technical.md' if advanced else 'beginner.md')).read_text(),refs,meta,advanced)
   text=text.replace('Technical field notes | December 12, 2026 |','Technical field notes | '+day+' |').replace('Research collected December 11; prepared December 12.','Research collected and prepared '+researched+'. Published '+published+'.')
   outputs[directory/name]=text
+ if meta.get('verification'):
+  for target,text in outputs.items():target.write_text(text.replace('Technical field notes |','Scheduled-run verification |'),encoding='utf-8')
+  return {'verification':True,'outputs':[str(p.relative_to(ROOT)) for p in outputs]}
  archive=[]
  for d in sorted((ROOT/'issues').iterdir(),reverse=True):
   if not d.is_dir() or d==directory or not (d/'index.html').exists():continue
