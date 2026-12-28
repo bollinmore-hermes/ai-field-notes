@@ -1,0 +1,11 @@
+[
+  {
+    "id": "R01",
+    "title": "Using WebNN | onnxruntime Link Menu Expand (external link) Document Search Copy Copied",
+    "url": "https://onnxruntime.ai/docs/tutorials/web/ep-webnn.html",
+    "evidence_role": "Official-source excerpt; not an executed application test",
+    "cache_sha256": "ce3e8f5bbcdf1226a05935f1f550712d0afe3781cbf1962de362b4ebcf2c3aa9",
+    "retrieved_at": "2026-12-28T01:07:28.357933+00:00",
+    "excerpt_only": true
+  }
+]

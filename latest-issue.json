@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-27",
-  "research_date": "2026-12-27",
-  "publication_date": "2026-12-27",
-  "path": "issues/2026-12-27/",
-  "title": "Where OmniAuth Hands Login Back to Your Application",
+  "date": "2026-12-28",
+  "research_date": "2026-12-28",
+  "publication_date": "2026-12-28",
+  "path": "issues/2026-12-28/",
+  "title": "Choosing WebNN Without Promising the Wrong Fallback",
   "renderer": "nightly-v1"
 }
