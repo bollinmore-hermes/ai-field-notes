@@ -1,0 +1,29 @@
+[
+  {
+    "id": "R01",
+    "title": "Payloads — coreboot 26.12-109-gf3f6db9d9a2\n documentation",
+    "url": "https://doc.coreboot.org/payloads.html",
+    "evidence_role": "Official-source excerpt; not an executed application test",
+    "cache_sha256": "76dfc9c48b0197e014a486e9b081053ceae2d909904e2f5e8aa6ae2d8132ef52",
+    "retrieved_at": "2026-12-29T00:26:31.156584+00:00",
+    "excerpt_only": true
+  },
+  {
+    "id": "R02",
+    "title": "/_sources/payloads.md.txt",
+    "url": "https://doc.coreboot.org/_sources/payloads.md.txt",
+    "evidence_role": "Official-source excerpt; not an executed application test",
+    "cache_sha256": "53cbb14e30b4df1476e3b367515975460aeca25be7b9562b78a2d61e59e60f7f",
+    "retrieved_at": "2026-12-29T00:26:43.137506+00:00",
+    "excerpt_only": true
+  },
+  {
+    "id": "R03",
+    "title": "/tianocore/edk2/master/UefiPayloadPkg/Readme.md",
+    "url": "https://raw.githubusercontent.com/tianocore/edk2/master/UefiPayloadPkg/Readme.md",
+    "evidence_role": "Official-source excerpt; not an executed application test",
+    "cache_sha256": "c32eddf37ff9d617312b022a4e9c42abc29dafde8a16288badb39cd04fd7a5f8",
+    "retrieved_at": "2026-12-29T00:26:37.452662+00:00",
+    "excerpt_only": true
+  }
+]

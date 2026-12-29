@@ -1,8 +1,9 @@
 {
-  "date": "2026-12-28",
-  "research_date": "2026-12-28",
-  "publication_date": "2026-12-28",
-  "path": "issues/2026-12-28/",
-  "title": "Choosing WebNN Without Promising the Wrong Fallback",
-  "renderer": "nightly-v1"
+  "date": "2026-12-29",
+  "research_date": "2026-12-29",
+  "publication_date": "2026-12-29",
+  "path": "issues/2026-12-29/",
+  "title": "coreboot and edk2: A Successful Build Is Not a Board Boot Certificate",
+  "renderer": "nightly-v1",
+  "verification": false
 }
